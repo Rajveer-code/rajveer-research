@@ -55,7 +55,7 @@ const related = publications
   .slice(0, 3);
 
 // Scholar-style citation tags only for work that is public in its final or working form.
-const citable = pub.statusKind === "published" || pub.statusKind === "working";
+const citable = pub.statusKind === "published" || pub.statusKind === "preprint";
 
 // Reading order for previous / next links.
 const at = papersInOrder.findIndex((p) => p.slug === pub.slug);

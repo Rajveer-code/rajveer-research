@@ -2,8 +2,9 @@
  * Single source of truth for all research content.
  * Every number and status traces to the paper’s own current source file or the
  * application dossier (see CLAUDE.md, PATHS); the source is named above each
- * paper. Status words follow a strict vocabulary and are never upgraded. The
- * venue of a double-blind submission under review is not named.
+ * paper. Status words follow a strict vocabulary and are never upgraded.
+ * Statuses follow D:\grad_school_applications\TRUTH.md (2026-10-19 block); the
+ * site lists only the papers on the application keep list.
  */
 
 export type Theme =
@@ -17,7 +18,7 @@ export type Theme =
   | "finance"
   | "security";
 
-export type StatusKind = "published" | "review" | "working" | "manuscript" | "preparation";
+export type StatusKind = "published" | "submitted" | "review" | "preprint" | "preparation";
 
 export interface KeyResult {
   value: string;
@@ -89,98 +90,35 @@ export const THEME_LABELS: Record<Theme, string> = {
 
 export const STATUS_LABELS: Record<StatusKind, string> = {
   published: "Published",
+  submitted: "Submitted",
   review: "Under review",
-  working: "Working papers",
-  manuscript: "Manuscripts",
+  preprint: "Preprints",
   preparation: "In preparation",
 };
 
 export const STATUS_CITATION_NOTE: Record<StatusKind, string> = {
   published: "Published work. Use the citation above.",
+  submitted: "Submitted manuscript. The citation will be posted on acceptance.",
   review: "Manuscript under review. The citation will be posted on acceptance.",
-  working: "Working paper. The public version is linked above.",
-  manuscript: "Manuscript. A draft is available on request.",
+  preprint: "Preprint. The public version is linked above.",
   preparation: "Manuscript in preparation.",
 };
 
 /** The discovery each paper's one-figure summary states (see HeroFigure). No entry, no figure. */
 export const DISCOVERY: Partial<Record<string, string>> = {
-  "benchmark-accuracy-not-identified":
-    "Count the responses the scorer could not read, and 357 of 378 orderings on a published leaderboard can no longer be separated.",
   "subgroup-fairness-reversal":
     "The fairness audit improves while the screening decision it is meant to justify gets worse for Black respondents.",
-  "could-it-read-the-answer": "Only the scoring rule changed, and one model’s MMLU score moved from 0.013 to 0.938.",
-  indiafinbench: "Change only the scoring rule and the leaderboard reorders: the last-ranked model ties for first.",
   "diabetes-external-validation":
     "Deployment reveals a hidden, age-shaped failure that internal validation cannot see.",
-  trustshift:
-    "Shift size alone does not say which part of a model breaks, so the audit measures every axis and can answer inconclusive.",
   "confidently-wrong":
     "Many cross-network detectors do not fall to chance. They pass through it and rank attacks below benign traffic.",
   "scorer-partial-identification":
     "Let the leaderboard change its verifier and 15.9% of the model pairs it orders strictly reverse.",
   "mortgage-disparities": "The disparity is concentrated inside institutions, and widens at their boundaries.",
-  "who-bears-the-burden": "The average hides the distribution: the underwriting channel decides who bears the penalty.",
-  "when-the-gate-stays-closed": "A well-calibrated model with no measurable skill. The correct decision is not to deploy.",
 };
 
 export const publications: Publication[] = [
-  // Source: knowledgeshift/paper/tmlr.tex abstract (2026-09-11); board data from the public
-  // flipbudget-results dataset (scripts/build-leaderboard.mjs). Desk-rejected at a journal 2026-09; manuscript.
-  {
-    slug: "benchmark-accuracy-not-identified",
-    order: 1,
-    title: "Benchmark Accuracy Is Not an Identified Quantity",
-    shortTitle: "Benchmark Accuracy Is Not Identified",
-    authors: "Rajveer Singh Pall",
-    status: "Manuscript",
-    statusKind: "manuscript",
-    year: "2026",
-    themes: ["evaluation", "nlp-llm", "deployment"],
-    oneLiner:
-      "Most orderings on a published MATH-Hard leaderboard cannot be separated once the responses a scorer could not read are counted.",
-    plain:
-      "A benchmark score is produced by two things: the model, and a scoring rule that decides what answer the model’s text contains. When the scorer cannot read a response, it quietly marks it wrong and throws the count away. This paper shows that the published accuracy is then consistent with a whole range of true accuracies, and on a real 28-model leaderboard most of the rankings people quote do not survive that range.",
-    flow: [
-      { label: "Separate the two halves", note: "the model’s answer, and whether the scorer could read it" },
-      { label: "Bound the true accuracy", note: "published score, unreadable count, two measured error margins" },
-      { label: "Measure the margins", note: "400-item human audit frozen before labelling, plus independent LLM adjudication" },
-      { label: "Test every ordering", note: "all 378 pairs on a 28-model MATH-Hard leaderboard" },
-      { label: "Check the ecosystem", note: "lm-evaluation-harness and OpenCompass scoring configurations" },
-    ],
-    figures: [
-      {
-        title: "Share of MATH-Hard orderings that are not identified",
-        max: 100,
-        note: "Out of 378 model pairs. Even with the most favourable assumption, most rankings cannot be separated.",
-        bars: [
-          { label: "Human-audited margins", value: 94.4, display: "94.4%", accent: true },
-          { label: "LLM-adjudicated margins", value: 90.2, display: "90.2%" },
-          { label: "Zero scorer error assumed", value: 87.8, display: "87.8%" },
-          { label: "Learned extractor, zero error", value: 80.2, display: "80.2%" },
-        ],
-      },
-    ],
-    problem:
-      "If only the model’s half of a benchmark score is reported, is the resulting leaderboard ordering statistically meaningful?",
-    approach:
-      "Reported accuracy is formalised as a partially identified quantity, bounded by the scorer’s own count of unparseable responses and two error margins. Both margins are measured on the same extractor and benchmark: a 400-item human audit specified and frozen before labelling, and an independent LLM adjudication of the same items cross-checked against two further vendors. The practice is then audited across lm-evaluation-harness and OpenCompass.",
-    findings:
-      "357 of 378 pairwise orderings (94.4%) are not identified with human-audited margins, and 87.8% are not identified even when the extractor is granted zero error. 64.9% of generative tasks in lm-evaluation-harness and 43.3% of readable OpenCompass scoring configurations coerce an unreadable response into a wrong answer. A purpose-built learned extractor still leaves 80.2% of orderings unidentified.",
-    matters:
-      "A leaderboard gap is only meaningful if it is larger than what the scorer cannot see. The paper proposes a five-field Scorer Card and a tested upstream patch that reports the one number the scorer already computes and throws away.",
-    results: [
-      { value: "357 / 378", label: "MATH-Hard orderings not identified (human-audited margins)" },
-      { value: "87.8%", label: "not identified even at zero scorer error" },
-      { value: "64.9%", label: "of lm-evaluation-harness generative tasks turn unreadable into wrong" },
-    ],
-    links: [{ label: "Leaderboard data", href: "https://huggingface.co/datasets/Rajveer-code/flipbudget-results" }],
-    caveat:
-      "Each measured margin is applied as a single bound shared across every model on the board, an assumption the paper states and tests as far as the data allow. This page describes the earlier version; a revised manuscript, “Which Leaderboard Orderings Survive a Human Reader?”, reanalyses 27 models and 351 orderings with a different method, and its numbers differ.",
-    absent: "The paper and its code are withheld while the manuscript is revised for resubmission.",
-  },
-
-  // Source: P06b main.tex abstract (submitted 2026-09-09) + Federated-Diabetes README. Under review, double-blind.
+  // Source: P06b main.tex abstract (submitted 2026-09-09) + Federated-Diabetes README. Submitted, ML4H 2026 Findings (TRUTH.md 2026-10-19).
   {
     slug: "subgroup-fairness-reversal",
     order: 2,
@@ -188,8 +126,8 @@ export const publications: Publication[] = [
       "Higher AUC, Fewer Cases Flagged: Subgroup Fairness Metrics Can Reverse at the Decision Threshold in Federated Diabetes Screening",
     shortTitle: "Higher AUC, Fewer Cases Flagged",
     authors: "Rajveer Singh Pall",
-    status: "Under review",
-    statusKind: "review",
+    status: "Submitted · ML4H 2026 Findings",
+    statusKind: "submitted",
     year: "2026",
     themes: ["fairness", "healthcare", "privacy", "deployment"],
     oneLiner:
@@ -240,111 +178,55 @@ export const publications: Publication[] = [
       "The AUC gains are small in magnitude. An earlier version of this pipeline had implementation defects; the repository documents them and the findings they retired.",
   },
 
-  // Source: knowledgeshift/paper/main.tex abstract (2026-09-06). Rejected at a workshop 2026-09; manuscript.
-  {
-    slug: "could-it-read-the-answer",
-    order: 3,
-    title: "Benchmarks Do Not Report Whether They Could Read the Answer",
-    shortTitle: "Could It Read the Answer?",
-    authors: "Rajveer Singh Pall",
-    status: "Manuscript",
-    statusKind: "manuscript",
-    year: "2026",
-    themes: ["evaluation", "nlp-llm"],
-    oneLiner:
-      "Two answer extractors shipped in the same evaluation harness disagree by 88.5 points on the same 400 MMLU responses.",
-    plain:
-      "Whether a model gets credit on a benchmark depends partly on whether the scoring code can find its answer, and that half of the score is normally invisible. Auditing every task in a widely used evaluation harness shows that most generative tasks match an assumed output format, count a mismatch as wrong, and never report how often that happened.",
-    flow: [
-      { label: "Resolve every task", note: "all 13,668 configurations in lm-evaluation-harness" },
-      { label: "Score the same text twice", note: "a task’s strict pipeline versus a robust reading, 400 MMLU responses" },
-      { label: "Check the checker", note: "a third-vendor judge blind to the gold answer, three human labellers" },
-      { label: "Rescore published results", note: "leaderboard generations for 28 models" },
-    ],
-    figures: [
-      {
-        title: "One frontier model on MMLU, same 400 responses",
-        max: 1,
-        note: "Only the scoring rule changed. The model ordering inverts, significant after Holm-Bonferroni correction.",
-        bars: [
-          { label: "Task’s strict pipeline", value: 0.013, display: "0.013" },
-          { label: "Answer read wherever it appears", value: 0.938, display: "0.938", accent: true },
-        ],
-      },
-    ],
-    problem:
-      "Does the unreported half of a benchmark score, whether the scorer could read the answer, change what the benchmark says?",
-    approach:
-      "All 13,668 task configurations in lm-evaluation-harness are resolved with the framework’s own loader. On MMLU, 400 responses are scored under a task’s strict pipeline and under a robust reading, checked by a third-vendor judge blind to the gold answer and by three human labellers. Published leaderboard generations for 28 models are then rescored the same way.",
-    findings:
-      "2,936 of 4,524 generative tasks (64.9%) record a format mismatch as a wrong answer, 81.0% of them report a single number with no second pipeline, and none report how often the extractor failed. A frontier model scores 0.013 under a task’s strict pipeline and 0.938 when the answer is read wherever it appears. Across 28 models' published generations the hidden parse-failure rate spans 4% to 99.9%, and one published score of 0.000 is entirely an extraction artefact.",
-    matters:
-      "The fix costs one extra reported number per task, and it is already implemented in the newest evaluation code of one audited repository.",
-    results: [
-      { value: "88.5 pts", label: "disagreement between two extractors in one harness" },
-      { value: "2,936 / 4,524", label: "generative tasks score a format mismatch as wrong" },
-      { value: "97 / 99", label: "recovered answers confirmed by a judge blind to the gold answer" },
-    ],
-    links: [],
-    absent: "The paper and its code are withheld while the manuscript is revised.",
-  },
-
-  // Source: IndiaFinBench/paper/tmlr/draft_01_abstract_only.tex (2026-09-03), built into tmlr_submission/main.pdf (2026-09-04). No record that it has been submitted; manuscript.
+  // Source: arXiv 2604.19298 abstract (arXiv API, 2026-10-19). arXiv preprint (TRUTH.md 2026-10-19 block).
   {
     slug: "indiafinbench",
-    order: 4,
-    title: "Scoring-Rule Sensitivity in LLM Evaluation: Evidence from Indian Financial Regulatory Text",
+    order: 5,
+    title: "IndiaFinBench: An Evaluation Benchmark for Large Language Model Performance on Indian Financial Regulatory Text",
     shortTitle: "IndiaFinBench",
     authors: "Rajveer Singh Pall",
-    status: "Manuscript",
-    statusKind: "manuscript",
+    status: "arXiv preprint 2604.19298",
+    statusKind: "preprint",
     year: "2026",
     themes: ["evaluation", "nlp-llm", "finance"],
     oneLiner:
-      "Changing only the scoring rule reorders twelve LLMs on a new Indian financial-regulation benchmark, and no model keeps its rank.",
+      "A public benchmark of 406 expert-annotated questions on Indian financial regulation, with twelve LLMs evaluated zero-shot.",
     plain:
-      "IndiaFinBench is a 406-question benchmark written from Indian financial regulation issued by SEBI and RBI, text that Western financial benchmarks rarely cover. Twelve LLMs were scored on the same answers in two ways: strict string matching, and a judge model from an unrelated family. The two leaderboards show no positive rank agreement, so a strict leaderboard says little about which model actually answers regulatory questions best.",
+      "Financial NLP benchmarks are built almost entirely from Western sources such as SEC filings and US earnings reports. IndiaFinBench is written from regulation issued by SEBI and RBI, text those benchmarks do not cover, and it tests twelve LLMs on four kinds of question: interpreting a rule, doing the arithmetic it implies, spotting a contradiction, and placing a rule in time.",
     flow: [
-      { label: "Build the benchmark", note: "406 expert-annotated items over SEBI and RBI regulatory text" },
-      { label: "Four reasoning types", note: "interpretation · numerical · contradiction · temporal" },
-      { label: "Score the same answers twice", note: "strict four-stage matching and a cross-family judge" },
-      { label: "Compare the leaderboards", note: "rank correlation, rank moves, item-level discrimination" },
+      { label: "Build the benchmark", note: "406 question-answer pairs from 192 SEBI and RBI documents" },
+      { label: "Four task types", note: "interpretation 174 · numerical 92 · contradiction 62 · temporal 78" },
+      { label: "Validate the labels", note: "a model-based second pass and a 180-item human agreement study" },
+      { label: "Evaluate twelve models", note: "zero-shot, with 10,000-resample bootstrap significance tests" },
     ],
     figures: [],
-    paperFigures: [
-      {
-        file: "figure_regime_shift.png",
-        caption:
-          "The same predictions ranked three ways. DeepSeek-R1-Distill-Llama-70B moves from last under strict matching to tied first under the composite regime.",
-      },
-    ],
-    problem: "What changes on an LLM leaderboard when only the scoring rule changes?",
+    problem: "How well do current LLMs handle Indian financial regulatory text, which existing financial benchmarks do not cover?",
     approach:
-      "406 expert-annotated items over SEBI and RBI regulatory text cover regulatory interpretation, numerical reasoning, contradiction detection and temporal reasoning. Twelve contemporary LLMs are evaluated zero-shot and scored by strict four-stage string matching, by a judge that shares no model family with any evaluated system, and by a composite of the two.",
+      "406 expert-annotated question-answer pairs drawn from 192 SEBI and RBI documents span regulatory interpretation (174), numerical reasoning (92), contradiction detection (62) and temporal reasoning (78). Annotation quality is checked by a model-based secondary pass and a 180-item human inter-annotator study over three rounds. Twelve models are evaluated zero-shot.",
     findings:
-      "Strict and judge-only accuracy show no positive rank correspondence (Spearman ρ = −0.273, p = 0.39), and no model holds its rank across all three regimes. Strict accuracy spans 75.12% to 89.66% and judge-only accuracy 87.19% to 94.83%, with a different leader and trailer. DeepSeek-R1-Distill-Llama-70B ranks last under strict scoring and ties for first under the composite, because the judge reclassifies 93.9% of its strict errors as correct. 148 of 406 items are answered identically by all twelve models.",
+      "Accuracy ranges from 70.4% (Gemma 4 E4B) to 89.7% (Gemini 2.5 Flash), and every model beats a non-specialist human baseline of 69.0%. Numerical reasoning separates the models most, with a 35.9-point spread. Bootstrap testing with 10,000 resamples finds three statistically distinct performance tiers.",
     matters:
-      "The tempting explanation, output verbosity, does not survive adjustment for task and model composition, and the paper reports that negative result as such. Benchmarks should report the scoring rule’s effect, not only the score.",
+      "Regulatory text outside Western corpora is where a financial assistant would actually be deployed in India, and it now has a public test set with released model outputs.",
     results: [
-      { value: "ρ = −0.273", label: "strict vs judge-only rank correlation (p = 0.39)" },
-      { value: "93.9%", label: "of one model’s strict errors reclassified by the judge" },
       { value: "406", label: "expert-annotated regulatory questions" },
+      { value: "70.4% to 89.7%", label: "zero-shot accuracy across twelve models" },
+      { value: "35.9 pts", label: "spread on numerical reasoning, the most discriminative task" },
     ],
     links: [
-      { label: "Earlier version, arXiv 2604.19298", href: "https://arxiv.org/abs/2604.19298" },
+      { label: "arXiv 2604.19298", href: "https://arxiv.org/abs/2604.19298" },
       { label: "Dataset", href: "https://huggingface.co/datasets/Rajveer-code/IndiaFinBench" },
       { label: "Live demo", href: "https://huggingface.co/spaces/Rajveer-code/IndiaFinBench" },
       { label: "Code", href: "https://github.com/Rajveer-code/IndiaFinBench" },
       { label: "Zenodo DOI", href: "https://doi.org/10.5281/zenodo.21739533" },
     ],
     caveat:
-      "The human reference is one non-specialist evaluator on 60 medium and hard items (80.0%, 95% Wilson CI 68.2 to 88.2), a reference point rather than a population estimate.",
+      "Human inter-annotator agreement is lower than the model-based check (kappa 0.645 against 0.918 on contradiction detection), and the human baseline is a single non-specialist reference point.",
   },
 
   // Source: application dossier §3 P9; IEEE Xplore page (date added 21 May 2026). Published.
   {
     slug: "diabetes-external-validation",
-    order: 5,
+    order: 4,
     title:
       "Comprehensive Evaluation of Machine Learning for Type 2 Diabetes Risk Prediction: Large-Scale External Validation and Fairness Analysis",
     shortTitle: "Diabetes External Validation",
@@ -400,67 +282,15 @@ export const publications: Publication[] = [
       "Pall, R. S., Yadav, S., Bhalerao, S., Sahu, S., Ahluwalia, R., & Awadhiya, B. (2026). Comprehensive evaluation of machine learning for type 2 diabetes risk prediction: Large-scale external validation and fairness analysis. CIPHER-2026. IEEE. https://doi.org/10.1109/CIPHER70417.2026.11523789",
   },
 
-  // Source: trustshift/paper/main.tex abstract + README (frozen Phase-4 evidence, 2026-09-04). Manuscript.
-  {
-    slug: "trustshift",
-    order: 6,
-    title: "TrustShift: A Mechanism-Aware Audit of Machine-Learning Deployment Shift",
-    shortTitle: "TrustShift",
-    authors: "Rajveer Singh Pall",
-    status: "Manuscript",
-    statusKind: "manuscript",
-    year: "2026",
-    themes: ["deployment", "healthcare", "nlp-llm", "security", "fairness"],
-    oneLiner:
-      "Across four real deployment shifts, shift magnitude alone does not consistently explain which trustworthiness axis fails.",
-    plain:
-      "Deployment evaluation often assumes that a bigger change in the data means more risk. TrustShift applies one identical audit to four very different deployments: medicine, social-media language, mortgage lending, and network attacks. It finds that this assumption does not hold uniformly. A lending model under a large measured shift ranks applicants better, while a mental-health text model at a comparable shift magnitude loses up to 0.39 AUC. Cheap, largely label-free probes diagnose some shifts, and report the rest as inconclusive rather than forcing a label.",
-    flow: [
-      { label: "Deployment shift", note: "one trained model per domain meets a changed population" },
-      { label: "Screen without labels", note: "prevalence change and a domain classifier" },
-      { label: "Probe the mechanism", note: "an importance-reweighting check where labels and overlap allow" },
-      { label: "Audit four axes jointly", note: "discrimination · operating point · calibration · subgroup reliability" },
-      { label: "Remediate or escalate", note: "recalibration where it helps; inconclusive is a first-class outcome" },
-    ],
-    figures: [],
-    paperFigures: [
-      {
-        file: "fig1_taxonomy.png",
-        caption:
-          "The TrustShift audit flow. Screening and probes either support a mechanism hypothesis or return inconclusive as a first-class outcome; discrimination, operating point, calibration and subgroup reliability are audited jointly.",
-      },
-    ],
-    problem:
-      "Does the magnitude of a distribution shift tell you which axis of trustworthiness will fail at deployment?",
-    approach:
-      "One protocol measures discrimination, calibration, subgroup reliability and operating-point performance on clinical risk prediction (NHANES to BRFSS), mental-health text classification (Kaggle to Reddit and Twitter), mortgage approval (temporal and cross-state shift over 42 million loan records) and network intrusion detection (CIC-DDoS2019 to CICIDS2017). Prevalence change, a domain classifier and an importance-reweighting check probe the shift mechanism.",
-    findings:
-      "A lending model under measured covariate shift (domain-classifier AUC up to 0.80) improves in ranking while macro operating-point performance stays within 0.02, even as positive-class F1 falls by up to 0.078. A mental-health model at comparable magnitude loses up to 0.39 AUC. An intrusion detector holds 0.998 AUC in-domain and falls to 0.68 on traffic whose attack mechanisms were absent from training. Post-hoc recalibration cuts calibration error by one to two orders of magnitude in every domain but leaves discrimination and subgroup reliability unrestored.",
-    matters:
-      "Reporting one metric, or trusting shift size, can hide which part of a model breaks. The contribution is a protocol, a four-domain benchmark, and a release in which every reported number traces to a committed result file.",
-    results: [
-      { value: "4", label: "real deployment domains, one protocol" },
-      { value: "0.39", label: "AUC lost by the text model at comparable shift" },
-      { value: "0.998 → 0.68", label: "intrusion-detector AUC on unseen attack mechanisms" },
-    ],
-    links: [
-      { label: "GitHub", href: "https://github.com/Rajveer-code/trustshift" },
-      { label: "Hugging Face dataset", href: "https://huggingface.co/datasets/Rajveer-code/trustshift" },
-      { label: "Zenodo DOI", href: "https://doi.org/10.5281/zenodo.21739501" },
-    ],
-    caveat:
-      "Whether the shift mechanism carries more information than its magnitude is tested directly and not established by the current evidence.",
-  },
-
-  // Source: ddos_xdomain_paper/paper/manuscript.tex abstract (2026-08-22). Manuscript.
+  // Source: ddos_xdomain_paper/paper/manuscript.tex abstract (2026-08-22). In preparation; sole author (TRUTH.md 2026-10-19).
   {
     slug: "confidently-wrong",
-    order: 7,
+    order: 3,
     title: "Confidently Wrong: Ranking Inversion in Cross-Network Denial-of-Service Detection",
     shortTitle: "Confidently Wrong",
-    authors: "Rajveer Singh Pall, Sameer Yadav",
-    status: "Manuscript",
-    statusKind: "manuscript",
+    authors: "Rajveer Singh Pall",
+    status: "In preparation",
+    statusKind: "preparation",
     year: "2026",
     themes: ["security", "deployment"],
     oneLiner:
@@ -495,18 +325,18 @@ export const publications: Publication[] = [
       { value: "11 / 12", label: "testbed pairs fail at the ranking" },
     ],
     links: [],
-    absent: "Code is not public yet.",
+    absent: "The code stays private until the arXiv version is posted.",
   },
 
-  // Source: flipbudget/manuscript/tmlr/main.tex abstract and macros.tex, flipbudget/README.md (2026-10-04). Submitted to a journal 2026-10; under double-blind review.
+  // Source: leaderboard-orderings/manuscript/tmlr/main.tex abstract and macros.tex (2026-10-04). Submitted, DMLR #282, 16 Oct 2026 (TRUTH.md 2026-10-19).
   {
     slug: "scorer-partial-identification",
-    order: 8,
+    order: 1,
     title: "Which Leaderboard Orderings Survive a Human Reader?",
     shortTitle: "Which Orderings Survive?",
     authors: "Rajveer Singh Pall",
-    status: "Under review",
-    statusKind: "review",
+    status: "Submitted · DMLR",
+    statusKind: "submitted",
     year: "2026",
     themes: ["evaluation", "nlp-llm"],
     oneLiner:
@@ -554,19 +384,19 @@ export const publications: Publication[] = [
       { value: "15.9%", label: "of strictly ordered model pairs reversed when the leaderboard changed verifier" },
     ],
     links: [
-      { label: "Code", href: "https://github.com/Rajveer-code/flipbudget" },
+      { label: "Code", href: "https://github.com/Rajveer-code/leaderboard-orderings" },
       { label: "Results dataset", href: "https://huggingface.co/datasets/Rajveer-code/flipbudget-results" },
       { label: "Leaderboard", href: "https://huggingface.co/spaces/Rajveer-code/flipbudget-leaderboard" },
     ],
     caveat:
       "The reference tolerance ε = 0.01 is a judgement made after the audit’s labels existed, not a registered value, so the paper reports the whole curve. The audit covers 27 of the 3,751 models on the board.",
-    absent: "The manuscript is withheld while it is under double-blind review.",
+    absent: "The manuscript is not public yet; the code, data and results are.",
   },
 
-  // Source: application dossier §3 P2. Under review (Journal of Housing Economics); public SSRN version.
+  // Source: application dossier §3 P2. Under review (Journal of Housing Economics, TRUTH.md 2026-10-19); public SSRN version.
   {
     slug: "mortgage-disparities",
-    order: 9,
+    order: 6,
     title: "Persistent Racial Disparities in U.S. Mortgage Approval: Evidence from 42 Million Applications, 2020-2024",
     shortTitle: "Mortgage Disparities",
     authors: "Rajveer Singh Pall",
@@ -617,165 +447,6 @@ export const publications: Publication[] = [
     caveat:
       "HMDA lacks credit scores, assets and reserves, so public-data estimates sit above the 1 to 2 point residual gaps found with confidential data (Bhutta, Hizmo and Ringo, 2025).",
   },
-
-  // Source: application dossier §3 P1. Working paper (public SSRN version).
-  {
-    slug: "who-bears-the-burden",
-    order: 10,
-    title:
-      "Who Bears the Burden? Heterogeneous Racial Approval Differentials in U.S. Mortgage Lending: Causal Forest DML on 42 Million HMDA Applications",
-    shortTitle: "Who Bears the Burden?",
-    authors: "Rajveer Singh Pall",
-    status: "Working paper · SSRN",
-    statusKind: "working",
-    year: "2026",
-    themes: ["causal", "fairness"],
-    oneLiner: "Not whether an average penalty exists, but who bears it, and through which underwriting channel.",
-    plain:
-      "Knowing the average approval gap is not enough, because averages hide who actually pays. Using methods from modern causal inference, the same family behind clinical-trial analysis, this paper estimates the approval penalty for each applicant profile across 42 million mortgage applications. The distribution is wide: nine in ten Black applicants face some estimated penalty, and the decisive factor is not the applicant but the process. Applications handled by human underwriters carry more than double the penalty of those decided by automated systems, which points the fairness question at something a regulator can act on.",
-    flow: [
-      { label: "Engineer at scale", note: "42M HMDA applications → 2M / 1.5M estimation samples" },
-      { label: "Isolate the differential", note: "double machine learning, LightGBM nuisances, 5-fold cross-fitting" },
-      { label: "Map who bears it", note: "causal forest estimates the penalty per applicant profile" },
-      { label: "Find the mechanism", note: "manual vs automated underwriting · same lender, same year" },
-      { label: "Attack the result", note: "placebo shuffles · Oster bounds · Cinelli-Hazlett sensitivity" },
-    ],
-    figures: [
-      {
-        title: "Conditional approval penalty by underwriting channel",
-        max: 15,
-        note: "Bar length = size of the estimated Black-White differential (all negative). The channel, not the applicant, is decisive.",
-        bars: [
-          { label: "Manual underwriting", value: 14.79, display: "−14.79 pp", accent: true },
-          { label: "Pooled (all channels)", value: 9.39, display: "−9.39 pp" },
-          { label: "Same lender, same year", value: 7.13, display: "−7.13 pp" },
-          { label: "Automated systems", value: 6.17, display: "−6.17 pp" },
-        ],
-      },
-    ],
-    paperFigures: [
-      {
-        file: "fig2_dml_results.png",
-        caption: "Double-machine-learning estimates of the conditional approval differential across specifications.",
-      },
-      {
-        file: "fig3_cate_distribution.png",
-        caption: "The distribution of individual-level estimated effects: wide heterogeneity, overwhelmingly negative.",
-      },
-    ],
-    problem:
-      "Average disparity estimates hide distribution: which applicant profiles carry the largest conditional racial approval penalty, and is the mechanism applicant- or lender-controlled?",
-    approach:
-      "Partially linear double machine learning with LightGBM nuisances and 5-fold cross-fitting; causal-forest CATE estimation with SHAP attribution; placebo, Oster, and Cinelli-Hazlett sensitivity analyses; within lender-year comparisons.",
-    findings:
-      "Pooled conditional differential −9.39 pp with wide heterogeneity (CATE SD 8.47 pp); 90.7% of Black applicants face a negative estimated effect. The channel is decisive: manual underwriting −14.79 pp vs automated −6.17 pp, and 7.13 pp persists within the same lender and year.",
-    matters:
-      "It points the fairness question at an actionable mechanism, lender-controlled routing and handling, rather than at applicant characteristics.",
-    results: [
-      { value: "−9.39 pp", label: "conditional differential (pooled DML)" },
-      { value: "−14.79 vs −6.17", label: "manual vs automated underwriting (pp)" },
-      { value: "90.7%", label: "of Black applicants with a negative effect" },
-    ],
-    links: [
-      { label: "SSRN preprint", href: "https://ssrn.com/abstract=6984959" },
-      { label: "Code", href: "https://github.com/Rajveer-code/CATE-HMDA-Heterogeneous-Effects" },
-    ],
-    caveat:
-      "The level is treated as an upper bound (no credit scores in HMDA); the channel contrast is the robust object.",
-  },
-
-  // Source: application dossier §3 P3. Working paper (public SSRN version).
-  {
-    slug: "when-the-gate-stays-closed",
-    order: 11,
-    title:
-      "When the Gate Stays Closed: Empirical Evidence of Near-Zero Cross-Sectional Predictability in Large-Cap NASDAQ Equities Using an IC-Gated Machine Learning Framework",
-    shortTitle: "The Gate Stays Closed",
-    authors: "Rajveer Singh Pall",
-    status: "Working paper · SSRN",
-    statusKind: "working",
-    year: "2026",
-    themes: ["finance", "deployment"],
-    oneLiner: "A deployment gate for financial ML, and the discipline to report that it stayed closed.",
-    plain:
-      "Most trading-model papers report wins. This one builds the exam a model must pass before it is allowed to trade real money, and then reports that its own model failed that exam twelve times out of twelve. That is the contribution: a statistical gate that separates “looks profitable in a backtest” from “provable skill”. A naive statistical test would have green-lit a skill-less model 11.8% of the time; the full gate never did. And the model’s probability estimates stayed well calibrated even though it had no predictive skill, which is the proof that a well-calibrated model is not the same as a deployable one.",
-    flow: [
-      { label: "Build honestly", note: "49 strictly causal features, 30 NASDAQ stocks, no lookahead" },
-      { label: "Walk forward", note: "12 expanding-window folds, 1,512 out-of-sample days, 2-day embargo" },
-      { label: "Measure skill", note: "daily information coefficient → Newey-West HAC t-test" },
-      { label: "Confirm by permutation", note: "both stages must pass: if either fails, no deployment" },
-      { label: "Report the null", note: "gate closed 0/12; calibration excellent anyway (ECE < 0.025)" },
-    ],
-    figures: [
-      {
-        title: "False-positive rate on skill-less models (%)",
-        max: 12,
-        note: "Simulated null (no real signal): the naive test deploys anyway; the gate never does.",
-        bars: [
-          { label: "Naive t-test", value: 11.8, display: "11.8%", accent: true },
-          { label: "Full ICGDF gate", value: 0, display: "0.0%" },
-        ],
-      },
-    ],
-    paperFigures: [
-      {
-        file: "fig03_fold_level_ic.png",
-        caption: "Fold-level information coefficients across all 12 walk-forward folds: the gate never opens.",
-      },
-      {
-        file: "fig06_permutation_ic.png",
-        caption: "The permutation test: the observed IC sits squarely inside the no-skill distribution.",
-      },
-      {
-        file: "fig02_power_analysis.png",
-        caption:
-          "Power analysis over the full 1,512-day window: 80% power needs an information coefficient of 0.0138, and the observed value is 0.0005.",
-      },
-    ],
-    problem:
-      "Can a financial ML model prove cross-sectional predictive skill before deployment, and what should happen when it cannot?",
-    approach:
-      "IC-Gated Deployment Framework: a two-stage statistical gate (Newey-West HAC t-test on daily information coefficients plus permutation confirmation) over 12 expanding walk-forward folds and 1,512 out-of-sample days, with isotonic calibration, a momentum positive control and a Nifty 50 cross-market replication.",
-    findings:
-      "Mean IC −0.0005 (HAC t = −0.09, p = 0.536); the gate opens in 0 of 12 folds. Calibration stays excellent (ECE < 0.025) despite zero discrimination: calibration quality is not deployment readiness. The naive t-test alternative gives false positives 11.8% of the time, the full gate 0.0%. The Nifty 50 replication is also gate-closed.",
-    matters:
-      "An honest null result engineered as methodology: the same audit-first stance the program applies to healthcare and lending, applied to the temptation-rich domain of trading.",
-    results: [
-      { value: "0 / 12", label: "folds passing the deployment gate" },
-      { value: "< 0.025", label: "ECE while IC ≈ 0: calibration ≠ readiness" },
-      { value: "11.8% → 0%", label: "false-positive rate, naive test → ICGDF" },
-    ],
-    links: [
-      { label: "SSRN preprint", href: "https://ssrn.com/abstract=6742700" },
-      { label: "Code", href: "https://github.com/Rajveer-code/when-the-gate-stays-closed" },
-    ],
-  },
-
-  // Source: mental-health-fairness-nlp/submission/jhir/main.tex title. Topic only, by the author’s decision.
-  {
-    slug: "text-genre-transfer-failure",
-    order: 12,
-    title:
-      "Text Genre, Not Platform Identity, Predicts Transfer Failure in Mental Health Natural Language Processing: A Five-Axis Deployment Audit Across Five Corpora",
-    shortTitle: "Text Genre and Transfer Failure",
-    authors: "Rajveer Singh Pall, Sameer Yadav",
-    status: "Manuscript",
-    statusKind: "manuscript",
-    year: "2026",
-    themes: ["nlp-llm", "fairness", "healthcare", "deployment"],
-    oneLiner: "A five-axis pre-deployment audit of mental-health text classifiers moved across platforms and corpora.",
-    plain:
-      "Mental-health NLP models are almost always validated on the platform they were trained on. This work proposes a pre-deployment audit on five axes, discrimination, statistical significance, prediction equity, calibration and attribution stability, and asks what actually predicts transfer failure when those models meet new platforms and corpora.",
-    flow: [],
-    figures: [],
-    problem: "When a mental-health text classifier moves to new platforms and corpora, what predicts where it fails?",
-    approach: "",
-    findings: "",
-    matters: "",
-    results: [],
-    links: [],
-    absent: "Results and code are withheld while this manuscript is prepared for double-blind review.",
-  },
 ];
 
 export const timeline = [
@@ -788,36 +459,20 @@ export const timeline = [
     slug: "diabetes-external-validation",
   },
   {
-    period: "2025",
-    question: "Does fairness survive when the deployment platform changes?",
-    title: "Reliability audited on five axes",
-    theme: "NLP · Fairness",
-    text: "Mental-health text classifiers are followed across platforms and corpora and audited on five axes: discrimination, significance, equity, calibration and attribution.",
-    slug: "text-genre-transfer-failure",
-  },
-  {
     period: "2025-2026",
-    question: "Who actually bears an average disparity, and through what mechanism?",
-    title: "Causal structure of a 42M-application gap",
-    theme: "Causal Inference",
-    text: "Mortgage lending at national scale: the racial approval gap is quantified, bounded, and traced to a lender-controlled mechanism. Manual underwriting more than doubles the penalty of automated systems.",
-    slug: "who-bears-the-burden",
+    question: "How large is a lending disparity at national scale, and where does it live?",
+    title: "Inside the institution: a 42M-application gap",
+    theme: "Fairness",
+    text: "Across 42 million U.S. mortgage applications the Black-White approval gap is 14.95 points, and 74.6% of it sits inside individual lenders rather than between them.",
+    slug: "mortgage-disparities",
   },
   {
-    period: "2026",
-    question: "Should a model be deployed when it cannot prove predictive skill?",
-    title: "The discipline to say no",
-    theme: "Deployment Gates",
-    text: "A statistical deployment gate for financial ML stays closed across all 12 folds, reported as a null result. The model stays well calibrated with zero predictive skill: calibration is not deployment readiness.",
-    slug: "when-the-gate-stays-closed",
-  },
-  {
-    period: "Mid 2026",
-    question: "Does the size of a distribution shift predict which axis fails?",
-    title: "TrustShift: four domains, one audit",
-    theme: "Deployment Shift",
-    text: "One protocol across clinical, text, lending and network-security deployments. Shift magnitude alone does not consistently explain what breaks, and the audit reports inconclusive when the evidence does not support a firm diagnosis.",
-    slug: "trustshift",
+    period: "Apr 2026",
+    question: "Do LLM benchmarks cover the regulation they would be deployed under?",
+    title: "IndiaFinBench",
+    theme: "Benchmark Evaluation",
+    text: "406 expert-annotated questions on SEBI and RBI regulation, released with code and model outputs. Twelve LLMs score 70.4% to 89.7% zero-shot, in three statistically distinct tiers.",
+    slug: "indiafinbench",
   },
   {
     period: "Aug 2026",
@@ -836,19 +491,19 @@ export const timeline = [
     slug: "subgroup-fairness-reversal",
   },
   {
-    period: "Sep 2026",
-    question: "Does a reported benchmark number mean what it claims?",
-    title: "Benchmark accuracy is not an identified quantity",
+    period: "Oct 2026",
+    question: "Which leaderboard orderings survive when a person reads the responses?",
+    title: "Which orderings survive a human reader?",
     theme: "Benchmark Evaluation",
-    text: "On a 28-model MATH-Hard leaderboard, 357 of 378 orderings cannot be separated once unreadable responses and measured scorer error are counted. The same question runs through IndiaFinBench, where the scoring rule alone reorders twelve LLMs.",
-    slug: "benchmark-accuracy-not-identified",
+    text: "On the archived MATH-Hard board, a 400-item human audit certifies 174 of 351 pairwise orderings among 27 models under one stated assumption, and none without it.",
+    slug: "scorer-partial-identification",
   },
   {
     period: "Next",
     question: "Can evaluation report its own uncertainty by default?",
     title: "Evaluation as infrastructure",
     theme: "Future",
-    text: "Scorer Cards, audit budgets and threshold-aware fairness checks that ship with the number, so a reported result carries the range the evidence supports.",
+    text: "Verifier reporting, audit budgets and threshold-aware fairness checks that ship with the number, so a reported result carries the range the evidence supports.",
     slug: null,
   },
 ];
@@ -862,12 +517,12 @@ export const openScience: {
   links: { label: string; href: string }[];
 }[] = [
   {
-    name: "flipbudget",
-    kind: "Library · Results · Leaderboard",
+    name: "leaderboard-orderings",
+    kind: "Code · Results · Leaderboard",
     wide: true,
-    text: "Corrected intervals and flip budgets for benchmark comparisons under an audited scorer, with the results behind the leaderboard on this site.",
+    text: "Code, human-audit data and results for certifying which orderings on the MATH-Hard board of the Open LLM Leaderboard survive a human reader.",
     links: [
-      { label: "GitHub", href: "https://github.com/Rajveer-code/flipbudget" },
+      { label: "GitHub", href: "https://github.com/Rajveer-code/leaderboard-orderings" },
       { label: "Results", href: "https://huggingface.co/datasets/Rajveer-code/flipbudget-results" },
       { label: "Leaderboard", href: "https://huggingface.co/spaces/Rajveer-code/flipbudget-leaderboard" },
     ],
@@ -916,21 +571,17 @@ export const openScience: {
     links: [{ label: "GitHub", href: "https://github.com/Rajveer-code/aria-audit" }],
   },
   {
-    name: "Replication code",
-    kind: "Lending · Markets",
+    name: "hmda-racial-disparities",
+    kind: "Replication code · Lending",
     wide: true,
-    text: "Pipelines that regenerate the mortgage-disparity, causal-forest and deployment-gate results from their result files.",
-    links: [
-      { label: "Disparities", href: "https://github.com/Rajveer-code/hmda-racial-disparities" },
-      { label: "Causal forest", href: "https://github.com/Rajveer-code/CATE-HMDA-Heterogeneous-Effects" },
-      { label: "Deployment gate", href: "https://github.com/Rajveer-code/when-the-gate-stays-closed" },
-    ],
+    text: "The pipeline that regenerates the mortgage-disparity results from their result files.",
+    links: [{ label: "GitHub", href: "https://github.com/Rajveer-code/hmda-racial-disparities" }],
   },
 ];
 
 export const impact = [
-  { value: "12", label: "papers and manuscripts: 1 published, 3 under review" },
-  { value: "378", label: "leaderboard orderings audited for identification" },
+  { value: "6", label: "papers: 1 published, 3 submitted or under review, 1 preprint" },
+  { value: "351", label: "leaderboard orderings tested against a human audit" },
   { value: "42M", label: "mortgage applications analysed" },
   { value: "1.28M", label: "records in external clinical validation" },
   { value: "406", label: "expert-annotated benchmark questions" },
@@ -954,13 +605,20 @@ export const identity = {
   ],
 };
 
-export const service = [{ role: "Reviewer", venue: "W-NUT 2026, the EMNLP 2026 workshop on noisy user-generated text" }];
+export const service = [
+  { role: "Program committee reviewer", venue: "FinNLP 2026" },
+  { role: "Reviewer", venue: "W-NUT 2026, the EMNLP 2026 workshop on noisy user-generated text" },
+];
 
 // Dated, verifiable events only. Month precision where the exact day is not on record.
 export const news: { date: string; text: string; href?: string }[] = [
   {
+    date: "Oct 2026",
+    text: "Submitted “Which Leaderboard Orderings Survive a Human Reader?” to DMLR.",
+  },
+  {
     date: "Sep 2026",
-    text: "Submitted the subgroup fairness reversal paper (federated diabetes screening) for peer review.",
+    text: "Submitted the subgroup fairness reversal paper (federated diabetes screening) to the ML4H 2026 Findings track.",
   },
   {
     date: "Sep 2026",
@@ -968,7 +626,6 @@ export const news: { date: string; text: string; href?: string }[] = [
     href: "https://huggingface.co/spaces/Rajveer-code/flipbudget-leaderboard",
   },
   { date: "Aug 2026", text: "Reviewed for W-NUT 2026, the EMNLP 2026 workshop on noisy user-generated text." },
-  { date: "Aug 2026", text: "Submitted the extraction-failure audit of evaluation harnesses for peer review." },
   {
     date: "Jul 2026",
     text: "Released the TrustShift benchmark and code on GitHub and Hugging Face.",
@@ -988,11 +645,11 @@ export const news: { date: string; text: string; href?: string }[] = [
   { date: "Feb 2026", text: "Presented the diabetes external-validation paper at CIPHER-2026, NIT Jalandhar." },
 ];
 
-export const flagship = publications.find((p) => p.slug === "benchmark-accuracy-not-identified")!;
+export const flagship = publications.find((p) => p.slug === "scorer-partial-identification")!;
 
-/** Papers that share the flagship's measurement question, in reading order. */
+/** Papers that ask the flagship's question in other settings, in reading order. */
 export const flagshipStrand = [
-  "could-it-read-the-answer",
-  "scorer-partial-identification",
+  "subgroup-fairness-reversal",
+  "confidently-wrong",
   "indiafinbench",
 ].map((slug) => publications.find((p) => p.slug === slug)!);

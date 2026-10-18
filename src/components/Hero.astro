@@ -1,5 +1,5 @@
 ---
-import { identity, news } from "../data/research";
+import { identity, news, publications } from "../data/research";
 
 const keywords = [
   "Benchmark Evaluation",
@@ -25,14 +25,14 @@ const scholar = identity.links.find((l) => l.label === "Google Scholar")!;
     Models are judged by numbers: benchmark accuracy, subgroup AUC, internal
     validation. I test whether those numbers support the decisions built on
     them, and build the audits and open infrastructure that show when they do
-    not, across LLM evaluation, clinical risk, lending and markets.
+    not, across LLM evaluation, clinical risk, lending and network security.
   </p>
   <ul class="hero-keywords" data-hero="4" aria-label="Research keywords">
     {keywords.map((k) => <li class="label-mono">{k}</li>)}
   </ul>
   <div class="hero-actions ui-sans" data-hero="5">
     <a class="btn btn--primary" href="#research">Read the research</a>
-    <a class="btn" href="#publications">All 12 papers</a>
+    <a class="btn" href="#publications">All {publications.length} papers</a>
     <a class="btn" href={scholar.href}>Google Scholar ↗</a>
   </div>
   <dl class="hero-facts ui-sans" data-hero="6">

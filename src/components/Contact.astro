@@ -12,7 +12,7 @@ const count = (kind: string) => publications.filter((p) => p.statusKind === kind
         I am <strong>{identity.name}</strong>, an AI researcher studying whether
         machine learning results mean what they claim, from scoring rules in LLM
         benchmarks to fairness at the decision threshold and clinical external
-        validation.{` ${publications.length} papers and manuscripts so far: ${count("published")} published, ${count("review")} under review. `}I
+        validation.{` ${publications.length} papers so far: ${count("published")} published, ${count("submitted") + count("review")} submitted or under review. `}I
         am applying to MS programs in Computer Science and Machine Learning for
         Fall 2027.
       </p>

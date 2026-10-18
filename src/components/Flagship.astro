@@ -1,14 +1,8 @@
 ---
-import Board from "./Board.astro";
-import data from "../data/leaderboard.json";
-import { flagship, flagshipStrand } from "../data/research";
+import HeroFigure from "./HeroFigure.astro";
+import { DISCOVERY, flagship, flagshipStrand } from "../data/research";
 
-const stages = [
-  { label: "Published score", note: "the number a leaderboard reports" },
-  { label: "Unreadable responses", note: "counted by the scorer, then discarded" },
-  { label: "Measured margins", note: "a 400-item human audit, frozen before labelling" },
-  { label: "Identified range", note: "the orderings that survive it" },
-];
+const stages = flagship.flow;
 ---
 
 <section class="flagship" id="flagship">
@@ -17,17 +11,17 @@ const stages = [
       Flagship research · {flagship.status}
     </p>
     <h2 class="flagship-title" data-reveal>
-      Benchmark accuracy is not <em>identified</em>
+      Which leaderboard orderings <em>survive</em> a human reader?
     </h2>
     <p class="flagship-thesis" data-reveal>
       {flagship.oneLiner}
     </p>
 
     <div class="flagship-board" data-reveal>
-      <Board />
+      <HeroFigure slug={flagship.slug} caption={DISCOVERY[flagship.slug] ?? ""} />
     </div>
 
-    <figure class="pipeline" data-reveal aria-label="How the identified range is built">
+    <figure class="pipeline" data-reveal aria-label="How the orderings are certified">
       <ol class="pipeline-track">
         {
           stages.map((s, i) => (
@@ -46,8 +40,7 @@ const stages = [
         }
       </ol>
       <figcaption class="label-mono pipeline-caption">
-        {data.models.length} published models · {data.counts.pairs} pairwise orderings ·
-        two error margins measured by a human audit
+        27 published models · 351 pairwise orderings · one 400-item human audit
       </figcaption>
     </figure>
 
@@ -82,7 +75,7 @@ const stages = [
     </div>
 
     <div class="strand" data-reveal>
-      <p class="label-mono strand-eyebrow">The same question, three more ways</p>
+      <p class="label-mono strand-eyebrow">The same question, three more settings</p>
       <ul class="strand-list">
         {
           flagshipStrand.map((p) => (

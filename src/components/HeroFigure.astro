@@ -5,29 +5,12 @@
  * number is verified against the paper's current source (see research.ts);
  * where a shape is schematic the figure says so. On-brand SVG, token colours.
  */
-import data from "../data/leaderboard.json";
 
 interface Props {
   slug: string;
   caption: string;
 }
 const { slug, caption } = Astro.props;
-
-const f2 = (x: number) => x.toFixed(1);
-
-/* ---- benchmark-accuracy-not-identified: three top rows + the 378-pair triangle ---- */
-const boardTop = data.models.slice(0, 3);
-const bx = (v: number) => 52 + v * 100 * 3.5; // 0 to 80% across 280px
-const overlapLo = Math.max(...boardTop.map((m) => m.lower));
-const overlapHi = Math.min(...boardTop.map((m) => m.upper));
-const cells: { x: number; y: number; on: boolean }[] = [];
-data.models.forEach((a, i) => {
-  data.models.forEach((b, j) => {
-    if (j <= i) return;
-    cells.push({ x: 404 + (j - 1) * 10, y: 60 + i * 10, on: !a.inseparable.includes(b.order) });
-  });
-});
-const identifiedPairs = cells.filter((c) => c.on).length;
 
 /* ---- confidently-wrong: 240 evaluations, 108 below chance ---- */
 const evals = Array.from({ length: 240 }, (_, k) => ({
@@ -42,50 +25,6 @@ const ax = (auc: number) => 40 + auc * 640;
   caption && (
     <figure class="hf">
       <div class="hf-frame">
-        {/* ============ BENCHMARK ACCURACY: reported ranks vs identified ranges ============ */}
-        {slug === "benchmark-accuracy-not-identified" && (
-          <svg class="hf-svg" viewBox="0 0 720 400" role="img" aria-label={`The top three MATH-Hard models have overlapping identified ranges; ${identifiedPairs} of ${data.counts.pairs} pairwise orderings are identified and ${data.counts.notIdentified} are not.`}>
-            <text x="24" y="34" class="eyebrow">THE TOP THREE, AS PUBLISHED AND AS IDENTIFIED</text>
-            <rect x={bx(overlapLo)} y="56" width={bx(overlapHi) - bx(overlapLo)} height="150" class="fill-swash" />
-            {boardTop.map((m, i) => {
-              const y = 84 + i * 50;
-              return (
-                <g>
-                  <text x="24" y={y} class="mono mini fill-signal-t">#{m.reportedRank}</text>
-                  <text x="52" y={y} class="mini">{m.name}</text>
-                  <text x="332" y={y} class="mono tiny muted" text-anchor="end">{f2(m.score * 100)}%</text>
-                  <line x1={bx(m.lower)} y1={y + 16} x2={bx(m.upper)} y2={y + 16} class="stroke-ink" stroke-width="2" />
-                  <line x1={bx(m.lower)} y1={y + 11} x2={bx(m.lower)} y2={y + 21} class="stroke-ink" stroke-width="1.5" />
-                  <line x1={bx(m.upper)} y1={y + 11} x2={bx(m.upper)} y2={y + 21} class="stroke-ink" stroke-width="1.5" />
-                  <circle cx={bx(m.score)} cy={y + 16} r="4.5" class="fill-signal stroke-raised" stroke-width="2" />
-                </g>
-              );
-            })}
-            <line x1="52" y1="222" x2="332" y2="222" class="stroke-hairS" />
-            {[0, 20, 40, 60, 80].map((t) => (
-              <g>
-                <line x1={52 + t * 3.5} y1="218" x2={52 + t * 3.5} y2="226" class="stroke-hairS" />
-                <text x={52 + t * 3.5} y="240" class="mono tiny muted" text-anchor="middle">{t}%</text>
-              </g>
-            ))}
-            <text x="24" y="266" class="small">Shaded: the accuracy all three ranges share,</text>
-            <text x="24" y="284" class="small">so no ordering of the three is identified.</text>
-            <text x="24" y="330" class="big-num fill-signal-t">{data.counts.notIdentified} / {data.counts.pairs}</text>
-            <text x="24" y="354" class="small">orderings not identified with human-audited margins</text>
-            <text x="24" y="374" class="small muted">{data.counts.notIdentifiedAtZeroError} of {data.counts.pairs} even at zero scorer error</text>
-
-            <text x="404" y="34" class="eyebrow">ALL {data.counts.pairs} PAIRWISE ORDERINGS</text>
-            {cells.map((c) => (
-              <rect x={c.x} y={c.y} width="8" height="8" class={c.on ? "cell-on" : "cell"} />
-            ))}
-            <rect x="404" y="346" width="10" height="10" class="cell-on" />
-            <text x="420" y="355" class="mini">{identifiedPairs} identified</text>
-            <rect x="524" y="346" width="10" height="10" class="cell" />
-            <text x="540" y="355" class="mini">{data.counts.notIdentified} not identified</text>
-            <text x="404" y="378" class="tiny muted">Rows and columns: the {data.models.length} models in published rank order.</text>
-          </svg>
-        )}
-
         {/* ============ SUBGROUP FAIRNESS REVERSAL: the audit improves, the decision worsens ============ */}
         {slug === "subgroup-fairness-reversal" && (
           <svg class="hf-svg" viewBox="0 0 720 380" role="img" aria-label="The White-Black AUC gap narrows from 0.0075 to 0.0005 under FedAvg, while the sensitivity gap at fixed screening capacity widens from 0.009 to 0.034.">
@@ -118,84 +57,6 @@ const ax = (auc: number) => 40 + auc * 640;
           </svg>
         )}
 
-        {/* ============ COULD IT READ THE ANSWER: one model, two readings ============ */}
-        {slug === "could-it-read-the-answer" && (
-          <svg class="hf-svg" viewBox="0 0 720 380" role="img" aria-label="On the same 400 MMLU responses one model scores 0.013 under a strict pipeline and 0.938 when the answer is read wherever it appears.">
-            <text x="24" y="34" class="eyebrow">ONE FRONTIER MODEL · THE SAME 400 MMLU RESPONSES · TWO WAYS TO READ THEM</text>
-            <text x="24" y="72" class="lbl">The task’s strict pipeline</text>
-            <rect x="24" y="82" width={Math.max(0.013 * 640, 3)} height="26" rx="2" class="fill-bad" />
-            <text x={24 + 0.013 * 640 + 12} y="101" class="mono lbl fill-bad-t">0.013</text>
-            <text x="24" y="142" class="lbl">The answer read wherever it appears</text>
-            <rect x="24" y="152" width={0.938 * 640} height="26" rx="2" class="fill-signal" />
-            <text x={24 + 0.938 * 640 - 10} y="171" class="mono lbl fill-paper-t" text-anchor="end">0.938</text>
-            <line x1="24" y1="194" x2="664" y2="194" class="stroke-hairS" />
-            {[0, 0.25, 0.5, 0.75, 1].map((t) => (
-              <text x={24 + t * 640} y="210" class="mono tiny muted" text-anchor={t === 0 ? "start" : t === 1 ? "end" : "middle"}>{t}</text>
-            ))}
-
-            <text x="24" y="250" class="eyebrow">ACROSS THE HARNESS AND PUBLISHED GENERATIONS</text>
-            <text x="24" y="276" class="small">Generative tasks that score a format mismatch as wrong</text>
-            <rect x="24" y="286" width="300" height="14" rx="2" class="fill-recessed" />
-            <rect x="24" y="286" width={0.649 * 300} height="14" rx="2" class="fill-signal" />
-            <text x="24" y="322" class="mono mini">2,936 of 4,524 (64.9%)</text>
-
-            <text x="384" y="276" class="small">Hidden parse-failure rate across 28 models</text>
-            <line x1="384" y1="293" x2="684" y2="293" class="stroke-hairS" />
-            <line x1={384 + 0.04 * 300} y1="293" x2={384 + 0.999 * 300} y2="293" class="stroke-bad" stroke-width="6" stroke-linecap="round" />
-            <text x="384" y="322" class="mono mini">4% to 99.9%</text>
-
-            <text x="24" y="360" class="small">A judge that never saw the gold answer confirms 97 of 99 recovered answers.</text>
-          </svg>
-        )}
-
-        {/* ============ INDIAFINBENCH: the scoring rule reorders the board ============ */}
-        {slug === "indiafinbench" && (
-          <svg class="hf-svg" viewBox="0 0 720 380" role="img" aria-label="Strict accuracy spans 75.12 to 89.66 percent and judge-only accuracy 87.19 to 94.83 percent; DeepSeek-R1-Distill-Llama-70B ranks last under strict scoring and ties for first under the composite regime.">
-            <text x="24" y="34" class="eyebrow">SAME 12 MODELS · SAME ANSWERS · TWO SCORING RULES</text>
-            <text x="40" y="80" class="mini">Strict string matching</text>
-            <rect x={40 + 5.12 * 11.333} y="90" width={(89.66 - 75.12) * 11.333} height="24" rx="3" class="fill-hairS" />
-            <text x={40 + 5.12 * 11.333 - 6} y="107" class="mono tiny" text-anchor="end">75.12%</text>
-            <text x={40 + 19.66 * 11.333 + 6} y="107" class="mono tiny">89.66%</text>
-            <circle cx={40 + 5.12 * 11.333} cy="102" r="6" class="fill-bad stroke-raised" stroke-width="2" />
-            <text x="40" y="150" class="mini">Judge from an unrelated model family</text>
-            <rect x={40 + 17.19 * 11.333} y="160" width={(94.83 - 87.19) * 11.333} height="24" rx="3" class="fill-signal" />
-            <text x={40 + 17.19 * 11.333 - 6} y="177" class="mono tiny" text-anchor="end">87.19%</text>
-            <text x={40 + 24.83 * 11.333 + 6} y="177" class="mono tiny">94.83%</text>
-            <line x1="40" y1="206" x2="380" y2="206" class="stroke-hairS" />
-            {[70, 80, 90, 100].map((t) => (
-              <g>
-                <line x1={40 + (t - 70) * 11.333} y1="202" x2={40 + (t - 70) * 11.333} y2="210" class="stroke-hairS" />
-                <text x={40 + (t - 70) * 11.333} y="226" class="mono tiny muted" text-anchor="middle">{t}%</text>
-              </g>
-            ))}
-            <text x="40" y="250" class="tiny muted">Bands: the accuracy range across the twelve models.</text>
-
-            <text x="440" y="34" class="eyebrow">ONE MODEL, TWO RANKINGS</text>
-            <text x="460" y="66" class="mini" text-anchor="middle">Strict</text>
-            <text x="620" y="66" class="mini" text-anchor="middle">Composite</text>
-            <line x1="460" y1="80" x2="460" y2="244" class="stroke-hairS" />
-            <line x1="620" y1="80" x2="620" y2="244" class="stroke-hairS" />
-            {Array.from({ length: 12 }, (_, r) => (
-              <g>
-                <line x1="455" y1={80 + r * 14.909} x2="465" y2={80 + r * 14.909} class="stroke-hair" />
-                <line x1="615" y1={80 + r * 14.909} x2="625" y2={80 + r * 14.909} class="stroke-hair" />
-              </g>
-            ))}
-            <line x1="460" y1="244" x2="620" y2="80" class="stroke-signal" stroke-width="2.5" />
-            <circle cx="460" cy="244" r="6" class="fill-bad" />
-            <circle cx="620" cy="80" r="6" class="fill-signal" />
-            <text x="448" y="248" class="mono mini fill-bad-t" text-anchor="end">12th</text>
-            <text x="632" y="84" class="mono mini fill-signal-t">tied 1st</text>
-            <text x="540" y="272" class="mini" text-anchor="middle">DeepSeek-R1-Distill-Llama-70B</text>
-            <text x="540" y="292" class="small" text-anchor="middle">the judge reclassifies 93.9% of</text>
-            <text x="540" y="310" class="small" text-anchor="middle">its strict errors as correct</text>
-
-            <line x1="24" y1="326" x2="696" y2="326" class="stroke-hair" />
-            <text x="24" y="348" class="small">Rank correlation, strict against judge-only: ρ = −0.273 (p = 0.39).</text>
-            <text x="24" y="368" class="small">148 of 406 items are answered identically by all twelve models, separating no pair.</text>
-          </svg>
-        )}
-
         {/* ============ DIABETES: external validation as an X-ray ============ */}
         {slug === "diabetes-external-validation" && (
           <svg class="hf-svg" viewBox="0 0 720 380" role="img" aria-label="Internal AUC 0.794 falls to 0.717 on external validation; adults over 60 reach only 0.607.">
@@ -225,37 +86,6 @@ const ax = (auc: number) => 40 + auc * 640;
                 <text x={242 + r.w + 8} y={r.y + 9} class="mono tiny muted">{r.val}</text>
               </g>
             ))}
-          </svg>
-        )}
-
-        {/* ============ TRUSTSHIFT: size of shift is not the diagnosis ============ */}
-        {slug === "trustshift" && (
-          <svg class="hf-svg" viewBox="0 0 720 390" role="img" aria-label="A lending model under measured shift improves in ranking while a mental-health text model at comparable shift loses up to 0.39 AUC; an intrusion detector falls from 0.998 to 0.68 AUC on unseen attack mechanisms; recalibration fixes calibration but not discrimination.">
-            <text x="24" y="34" class="eyebrow">FOUR REAL DEPLOYMENT SHIFTS · ONE AUDIT PROTOCOL</text>
-            <rect x="24" y="52" width="316" height="118" rx="8" class="fill-raised stroke-hairS" />
-            <text x="44" y="80" class="lbl">Mortgage lending</text>
-            <text x="44" y="98" class="mono tiny muted">domain-classifier AUC up to 0.80</text>
-            <text x="44" y="134" class="lbl fill-verified-t">↑ Ranking improves</text>
-            <text x="44" y="156" class="small">operating point within 0.02 (macro)</text>
-            <text x="360" y="116" class="mono tiny muted" text-anchor="middle">vs</text>
-            <rect x="380" y="52" width="316" height="118" rx="8" class="fill-raised stroke-bad" />
-            <text x="400" y="80" class="lbl">Mental-health text</text>
-            <text x="400" y="98" class="mono tiny muted">shift of comparable magnitude</text>
-            <text x="400" y="134" class="lbl fill-bad-t">↓ Loses up to 0.39 AUC</text>
-            <text x="400" y="156" class="small">Kaggle to Reddit and Twitter</text>
-
-            <text x="24" y="206" class="eyebrow">NETWORK INTRUSION · ATTACK MECHANISMS ABSENT FROM TRAINING</text>
-            <text x="24" y="234" class="mini">In-domain</text>
-            <rect x="140" y="223" width={0.998 * 500} height="14" rx="2" class="fill-ink" />
-            <text x={140 + 0.998 * 500 + 8} y="235" class="mono mini">0.998</text>
-            <text x="24" y="262" class="mini">New mechanisms</text>
-            <rect x="140" y="251" width={0.68 * 500} height="14" rx="2" class="fill-bad" />
-            <text x={140 + 0.68 * 500 + 8} y="263" class="mono mini fill-bad-t">0.68</text>
-
-            <rect x="24" y="288" width="672" height="86" rx="8" class="fill-recessed" />
-            <text x="44" y="312" class="eyebrow">POST-HOC RECALIBRATION, EVERY DOMAIN</text>
-            <text x="44" y="338" class="small fill-verified-t">✓ Calibration error falls by one to two orders of magnitude</text>
-            <text x="44" y="360" class="small fill-bad-t">✗ Discrimination and subgroup reliability are not restored</text>
           </svg>
         )}
 
@@ -336,60 +166,6 @@ const ax = (auc: number) => 40 + auc * 640;
             <text x="472" y="345" class="mono tiny" text-anchor="middle">+1.5 pp · 2022 tightening</text>
             <text x="626" y="180" class="mono tiny muted" text-anchor="middle">68% unexplained</text>
             <text x="626" y="196" class="mono tiny muted" text-anchor="middle">by observables</text>
-          </svg>
-        )}
-
-        {/* ============ CATE: the average hides the distribution ============ */}
-        {slug === "who-bears-the-burden" && (
-          <svg class="hf-svg" viewBox="0 0 720 360" role="img" aria-label="A pooled differential of minus 9.39 points hides a wide distribution: 90.7% of Black applicants face a negative estimated effect, minus 14.79 under manual underwriting against minus 6.17 under automated systems.">
-            <defs>
-              <clipPath id="hf-pen"><rect x="0" y="0" width="560" height="360" /></clipPath>
-            </defs>
-            <text x="24" y="32" class="eyebrow">A HEADLINE REPORTS ONE AVERAGE</text>
-            <rect x="32" y="120" width="130" height="62" rx="8" class="fill-recessed stroke-ink" />
-            <text x="97" y="150" class="big-num" text-anchor="middle">−9.39</text>
-            <text x="97" y="170" class="mono tiny muted" text-anchor="middle">pp, the average</text>
-            <path d="M166 151 H218" class="arrow" marker-end="url(#hf-ar)" />
-            <text x="168" y="174" class="mono tiny fill-signal-t">but it spreads</text>
-            <line x1="230" y1="250" x2="700" y2="250" class="stroke-hair" />
-            <path d="M230 250 C330 250 400 92 457 90 C514 92 600 250 700 250 Z" class="dist-fill" />
-            <path d="M230 250 C330 250 400 92 457 90 C514 92 600 250 700 250 Z" class="dist-pen" clip-path="url(#hf-pen)" />
-            <path d="M230 250 C330 250 400 92 457 90 C514 92 600 250 700 250" class="fill-none stroke-signalDeep" stroke-width="2" />
-            <line x1="560" y1="80" x2="560" y2="250" class="stroke-ink" stroke-dasharray="4 3" />
-            <text x="560" y="268" class="mono tiny" text-anchor="middle">0 · no penalty</text>
-            <text x="236" y="150" class="lbl fill-signalDeep-t">90.7% penalised</text>
-            <line x1="292" y1="158" x2="330" y2="224" class="stroke-signalDeep" stroke-width="1" />
-            <line x1="397" y1="70" x2="397" y2="250" class="stroke-bad" stroke-width="1.6" />
-            <text x="391" y="66" class="mono tiny fill-bad-t" text-anchor="end">manual −14.79</text>
-            <line x1="492" y1="70" x2="492" y2="250" class="stroke-signal" stroke-width="1.6" />
-            <text x="498" y="66" class="mono tiny fill-signal-t">automated −6.17</text>
-            <text x="700" y="286" class="tiny muted" text-anchor="end">shape schematic · values from the paper</text>
-            <text x="24" y="326" class="small">The underwriting channel, not the applicant, explains who lands where (CATE SD 8.47 pp).</text>
-          </svg>
-        )}
-
-        {/* ============ ICGDF: the deployment gate ============ */}
-        {slug === "when-the-gate-stays-closed" && (
-          <svg class="hf-svg" viewBox="0 0 720 400" role="img" aria-label="Both stages of the deployment gate fail, so the gate stays closed in all 12 folds even though the model is well calibrated.">
-            <text x="360" y="34" class="eyebrow" text-anchor="middle">CAN THE MODEL PROVE PREDICTIVE SKILL BEFORE IT TRADES?</text>
-            <rect x="120" y="58" width="220" height="52" rx="8" class="fill-raised stroke-bad" />
-            <text x="230" y="80" class="lbl" text-anchor="middle">Stage 1 · HAC t-test</text>
-            <text x="230" y="99" class="mono small fill-bad-t" text-anchor="middle">✗  t = −0.09</text>
-            <rect x="380" y="58" width="220" height="52" rx="8" class="fill-raised stroke-bad" />
-            <text x="490" y="80" class="lbl" text-anchor="middle">Stage 2 · Permutation</text>
-            <text x="490" y="99" class="mono small fill-bad-t" text-anchor="middle">✗  inside the null</text>
-            <path d="M230 110 V146" class="arrow" marker-end="url(#hf-ar)" />
-            <path d="M490 110 V146" class="arrow" marker-end="url(#hf-ar)" />
-            <rect x="250" y="152" width="220" height="76" rx="6" class="fill-recessed stroke-ink" stroke-width="2" />
-            {[280, 310, 340, 370, 400, 430].map((x) => (
-              <line x1={x} y1="158" x2={x} y2="222" class="stroke-ink" stroke-width="3" />
-            ))}
-            <text x="360" y="248" class="gate-lbl" text-anchor="middle">GATE CLOSED · 0 OF 12 FOLDS</text>
-            <rect x="234" y="266" width="252" height="42" rx="8" class="fill-ink" />
-            <text x="360" y="293" class="verdict fill-paper-t" text-anchor="middle">DO NOT DEPLOY</text>
-            <text x="24" y="340" class="eyebrow fill-signal-t">THE TWIST</text>
-            <text x="24" y="362" class="small">ECE below 0.025: the model is well calibrated, and still has no measurable skill</text>
-            <text x="24" y="382" class="small">(mean IC −0.0005, p = 0.536). Calibration is not deployment readiness.</text>
           </svg>
         )}
       </div>

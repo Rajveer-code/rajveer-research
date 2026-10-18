@@ -155,9 +155,9 @@ main:focus { outline: none; }
   border: 1px solid transparent;
 }
 .status--published { background: var(--verified-wash); color: var(--verified); }
+.status--submitted { background: var(--signal-wash); color: var(--signal-deep); }
 .status--review { background: var(--signal-wash); color: var(--signal-deep); }
-.status--working { background: var(--paper-recessed); color: var(--ink-2); }
-.status--manuscript { border-color: var(--hairline-strong); color: var(--ink-2); }
+.status--preprint { background: var(--paper-recessed); color: var(--ink-2); }
 .status--preparation { border-color: var(--hairline-strong); border-style: dashed; color: var(--ink-3); }
 
 /* Animated-entrance default state — hidden only when JS is present (html.js

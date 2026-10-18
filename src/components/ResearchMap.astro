@@ -39,8 +39,8 @@ const countFor = (theme: Theme) =>
   publications.filter((p) => p.themes.includes(theme)).length;
 
 const cross: [number, number][] = [
-  [2, 4], // finance and deployment: the deployment gate
-  [3, 5], // security and healthcare: TrustShift
+  [0, 2], // evaluation and finance: IndiaFinBench
+  [6, 4], // privacy and deployment: federated screening
   [5, 7], // healthcare and fairness: external validation, screening
   [7, 0], // fairness and evaluation: what a metric identifies
   [8, 2], // causal inference and finance: lending

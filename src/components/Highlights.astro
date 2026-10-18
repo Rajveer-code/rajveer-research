@@ -8,9 +8,9 @@ const bySlug = (slug: string) => publications.find((p) => p.slug === slug)!;
 const highlights = [
   {
     tag: "Benchmark evaluation",
-    claim: "Most orderings on a published LLM leaderboard <em>cannot be separated</em> once the scorer’s blind spots are counted.",
-    stat: "357 of 378 orderings not identified",
-    paper: bySlug("benchmark-accuracy-not-identified"),
+    claim: "A human audit certifies <em>fewer than half</em> the orderings on a published LLM leaderboard, and none without its one stated assumption.",
+    stat: "174 of 351 orderings certified",
+    paper: bySlug("scorer-partial-identification"),
   },
   {
     tag: "Fairness",

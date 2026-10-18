@@ -53,9 +53,9 @@ h1 em { font-style: italic; color: #2742d6; }
 .keys b { color: #2742d6; font-weight: 400; }
 .status { justify-self: start; font-size: 17px; padding: 6px 12px; border-radius: 3px; border: 1px solid transparent; }
 .status--published { background: #ebf2ee; color: #2f6b4f; }
+.status--submitted { background: #eef0fb; color: #1c2f9e; }
 .status--review { background: #eef0fb; color: #1c2f9e; }
-.status--working { background: #f3f1ea; color: #4a4e55; }
-.status--manuscript { border-color: #c8c5ba; color: #4a4e55; }
+.status--preprint { background: #f3f1ea; color: #4a4e55; }
 .status--preparation { border-color: #c8c5ba; border-style: dashed; color: #63666d; }
 .authors { font-family: "Fragment Mono", monospace; font-size: 16px; color: #63666d; }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 80px; border-top: 1px solid #e4e1d8; color: #63666d; font-family: "Fragment Mono", monospace; font-size: 19px; }

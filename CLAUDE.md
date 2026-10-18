@@ -10,7 +10,6 @@ button was placed by the owner and stays).
 - `npm run dev` — dev server (http://localhost:4321)
 - `npm run build` — static build to `dist/`
 - `npm run preview` — serve built output (launch config `research-preview`, port 4322)
-- `node scripts/build-leaderboard.mjs` — regenerate `src/data/leaderboard.json` (asserts all 378 public pairs)
 - `node scripts/build-og.mjs` — regenerate share images (`public/og.png`, `public/og/<slug>.png`), `apple-touch-icon.png` and `favicon.ico` (needs Node 22.18+ and Edge)
 
 ## Stack
@@ -24,8 +23,11 @@ Design system: "Laboratory Paper" (`src/styles/tokens.css`), light only.
 1. No AI attribution anywhere (commits, code, content). Author: Rajveer Singh Pall.
 2. Every number and status must trace to the paper's own current source file or the dossier
    (PATHS). Each paper in `src/data/research.ts` names its source in a comment. Status
-   vocabulary: Published, Under review, Working paper, Manuscript, In preparation. Never upgrade.
-3. Do not name the venue of a double-blind submission under review; do not link private or
+   vocabulary: Published, Submitted, Under review, Preprint, In preparation. Never upgrade.
+   Statuses follow `D:\grad_school_applications\TRUTH.md` (latest dated block). Show only the
+   application keep list (P9, P06b, P14, P2, P5, P11); never list P1, P3, P4, P6, P7, P8, P10,
+   P12 or P13 (see `D:\grad_school_applications\PAPER_KEEP_DROP_20261019.md`).
+3. Venues are named as on the CV (ML4H 2026 Findings, DMLR, JHE). Do not link private or
    anonymised repos (knowledgeshift, ddos_xdomain_paper, mental-health-fairness-nlp are private).
 4. Never show the retracted federated-diabetes numbers (0.757 external AUC, "40% narrower gap",
    21.7% fairness gain) or the withdrawn P7/P8 papers. CPFE stays topic-only (no numbers, no links).
@@ -45,8 +47,7 @@ Design system: "Laboratory Paper" (`src/styles/tokens.css`), light only.
 
 - Content ground truth: `D:\RAJVEER_MASTER_APPLICATION_AI_HANDOFF.md` (the copy under Downloads is stale)
 - Manuscripts: `C:\Users\Asus\Downloads\masters\LATEST_MANUSCRIPTS_FINAL\`
-- Paper sources: `D:\Projects\knowledgeshift\paper\` (P12, P13), `D:\Projects\flipbudget\manuscript\` (P14),
-  `D:\Projects\IndiaFinBench\paper\tmlr\` (P5), `D:\Projects\trustshift\paper\` (P10),
+- Paper sources: `D:\Projects\leaderboard-orderings\manuscript\` (P14), arXiv 2604.19298 abstract (P5),
   `D:\Projects\ddos_xdomain_paper\paper\` (P11), `D:\Projects\diabetes_prediction_project\` (P06b code)
 - Old portfolio (reference only): `D:\Projects\my_portfolio`
 
