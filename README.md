@@ -1,8 +1,8 @@
 # Rajveer Singh Pall · AI Research
 
 The research homepage of an AI researcher asking one question across machine
-learning evaluation: **do reported results mean what they claim?** Six papers (one
-published, three submitted or under review, one preprint, one in preparation) are
+learning evaluation: **do reported results mean what they claim?** Seven papers (one
+published, two submitted or under review, one preprint, three in preparation) are
 framed as one program, with the leaderboard-orderings audit as the flagship result.
 
 Live: https://rajveer-research.vercel.app
@@ -39,8 +39,8 @@ section appears only when the paper has content for it:
   dossier.
 - Status vocabulary is strict and never upgraded: Published, Submitted, Under
   review, Preprint, In preparation. Statuses follow the application record
-  (`TRUTH.md`, 2026-10-19 block), and only papers on the application keep list are
-  shown. Private or anonymised repositories are not linked.
+  (`TRUTH.md` and later dated records), and only the seven papers on the application
+  shortlist are shown. Private or anonymised repositories are not linked.
 - Scholar citation tags are emitted only for published work and public preprints.
 
 ## Search and sharing
@@ -93,7 +93,7 @@ sitemap and llms.txt are generated from the paper data at build time.
 - `src/components/`: homepage sections (Hero, Highlights, Flagship,
   ResearchMap, Publications, OpenScience, News, Contact, …) and paper-page parts
   (HeroFigure, FigureBars, MethodFlow, PaperFigures)
-- `src/pages/research/[slug].astro`: the shared paper template (6 papers)
+- `src/pages/research/[slug].astro`: the shared paper template (7 papers)
 - `src/pages/research/index.astro`: the publications page with status filters
 - `src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts`: generated crawl files
 - `src/data/seo.ts`: canonical URLs, descriptions and schema identifiers

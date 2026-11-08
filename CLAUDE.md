@@ -24,11 +24,14 @@ Design system: "Laboratory Paper" (`src/styles/tokens.css`), light only.
 2. Every number and status must trace to the paper's own current source file or the dossier
    (PATHS). Each paper in `src/data/research.ts` names its source in a comment. Status
    vocabulary: Published, Submitted, Under review, Preprint, In preparation. Never upgrade.
-   Statuses follow `D:\grad_school_applications\TRUTH.md` (latest dated block). Show only the
-   application keep list (P9, P06b, P14, P2, P5, P11); never list P1, P3, P4, P6, P7, P8, P10,
-   P12 or P13 (see `D:\grad_school_applications\PAPER_KEEP_DROP_20261019.md`).
-3. Venues are named as on the CV (ML4H 2026 Findings, DMLR, JHE). Do not link private or
-   anonymised repos (knowledgeshift, ddos_xdomain_paper, mental-health-fairness-nlp are private).
+   Statuses follow `D:\grad_school_applications\TRUTH.md` (latest dated block), then
+   `VENUE_PLAN_20261028.md` and the CV of 2026-11-05, which are newer. Show only the seven
+   papers in `_APPLICATION_SHORTLIST`: P9, P06b, P14, P2, P5, P11 and the Shift Alarm paper
+   (file `p1_arxiv.pdf`, also called P-1). Never list the old P1 (Who Bears the Burden), P3, P4,
+   P6, P7, P8, P10, P12 or P13 (see `D:\grad_school_applications\PAPER_KEEP_DROP_20261019.md`).
+   P06b numbers come from `federated/results_v2` (corrected cohort), not the September PDF.
+3. Venues are named as on the CV (DMLR, JHE). Do not link private or anonymised repos
+   (knowledgeshift, mental-health-fairness-nlp are private; ddos-xdomain-paper is public).
 4. Never show the retracted federated-diabetes numbers (0.757 external AUC, "40% narrower gap",
    21.7% fairness gain) or the withdrawn P7/P8 papers. CPFE stays topic-only (no numbers, no links).
 5. All colours, type, spacing and motion via `src/styles/tokens.css`. No raw hex in components.
@@ -46,9 +49,10 @@ Design system: "Laboratory Paper" (`src/styles/tokens.css`), light only.
 ## PATHS
 
 - Content ground truth: `D:\RAJVEER_MASTER_APPLICATION_AI_HANDOFF.md` (the copy under Downloads is stale)
-- Manuscripts: `C:\Users\Asus\Downloads\masters\LATEST_MANUSCRIPTS_FINAL\`
-- Paper sources: `D:\Projects\leaderboard-orderings\manuscript\` (P14), arXiv 2604.19298 abstract (P5),
-  `D:\Projects\ddos_xdomain_paper\paper\` (P11), `D:\Projects\diabetes_prediction_project\` (P06b code)
+- Manuscripts: `C:\Users\Asus\Downloads\masters\FINAL_MANUSCRIPTS_2026-10-19\_APPLICATION_SHORTLIST\` (use the newest copy of each)
+- Paper sources: `D:\Projects\leaderboard-orderings\manuscript\` (P14), arXiv 2604.19298v3 and `D:\Projects\IndiaFinBench\paper\arxiv\` (P5),
+  `D:\Projects\ddos_xdomain_paper\paper\` (P11), `D:\Projects\ddos_xdomain_paper\research-opportunities\p1\` (Shift Alarm),
+  `D:\Projects\diabetes_prediction_project\federated\results_v2\` (P06b)
 - Old portfolio (reference only): `D:\Projects\my_portfolio`
 
 ## Identity links (verified)
