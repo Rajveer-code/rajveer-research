@@ -7,7 +7,7 @@ import { absolute, paperPath, papersInOrder, WEBSITE_ID } from "../../data/seo";
 
 const title = "Publications · Rajveer Singh Pall";
 const description =
-  "All six papers by Rajveer Singh Pall on LLM evaluation, fairness, clinical validation, lending and network security, with exact statuses.";
+  "All seven papers by Rajveer Singh Pall on LLM evaluation, fairness, clinical validation, lending and network security, with exact statuses.";
 
 const count = (kind: StatusKind) => publications.filter((p) => p.statusKind === kind).length;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -62,7 +62,7 @@ const breadcrumbs = {
       </nav>
       <h1 class="page-title paper-title" data-hero="1">Publications and <em>manuscripts</em></h1>
       <p class="page-lead">
-        {`Six studies on one question: whether machine learning results mean what they claim. ${summaryText} Every status is stated exactly and never upgraded.`}
+        {`Seven studies on one question: whether machine learning results mean what they claim. ${summaryText} Every status is stated exactly and never upgraded.`}
       </p>
     </header>
     <Publications standalone />

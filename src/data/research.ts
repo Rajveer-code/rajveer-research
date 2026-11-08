@@ -3,8 +3,9 @@
  * Every number and status traces to the paper’s own current source file or the
  * application dossier (see CLAUDE.md, PATHS); the source is named above each
  * paper. Status words follow a strict vocabulary and are never upgraded.
- * Statuses follow D:\grad_school_applications\TRUTH.md (2026-10-19 block); the
- * site lists only the papers on the application keep list.
+ * Statuses follow D:\grad_school_applications\TRUTH.md (2026-10-19 block),
+ * VENUE_PLAN_20261028.md and the CV of 2026-11-05; the site lists only the seven
+ * papers in the application shortlist folder.
  */
 
 export type Theme =
@@ -112,13 +113,16 @@ export const DISCOVERY: Partial<Record<string, string>> = {
     "Deployment reveals a hidden, age-shaped failure that internal validation cannot see.",
   "confidently-wrong":
     "Many cross-network detectors do not fall to chance. They pass through it and rank attacks below benign traffic.",
+  "shift-alarm-safety-certificate":
+    "The monitor estimates 0.999 accuracy for a detector that catches no attacks at all.",
   "scorer-partial-identification":
     "Let the leaderboard change its verifier and 15.9% of the model pairs it orders strictly reverse.",
   "mortgage-disparities": "The disparity is concentrated inside institutions, and widens at their boundaries.",
 };
 
 export const publications: Publication[] = [
-  // Source: P06b main.tex abstract (submitted 2026-09-09) + Federated-Diabetes README. Submitted, ML4H 2026 Findings (TRUTH.md 2026-10-19).
+  // Source: diabetes_prediction_project/federated/results_v2 (capacity_curve, xauc, clinical_translation; corrected BRFSS cohort),
+  // which supersedes the numbers in the September PDF. Limits: rebuttal/final_v2. In preparation: ML4H declined it 27 Oct 2026; CV lists it as a manuscript.
   {
     slug: "subgroup-fairness-reversal",
     order: 2,
@@ -126,8 +130,8 @@ export const publications: Publication[] = [
       "Higher AUC, Fewer Cases Flagged: Subgroup Fairness Metrics Can Reverse at the Decision Threshold in Federated Diabetes Screening",
     shortTitle: "Higher AUC, Fewer Cases Flagged",
     authors: "Rajveer Singh Pall",
-    status: "Submitted · ML4H 2026 Findings",
-    statusKind: "submitted",
+    status: "In preparation",
+    statusKind: "preparation",
     year: "2026",
     themes: ["fairness", "healthcare", "privacy", "deployment"],
     oneLiner:
@@ -136,53 +140,46 @@ export const publications: Publication[] = [
       "Fairness in clinical prediction is usually checked by comparing AUC across groups. A screening programme, though, ranks patients and flags as many as it has capacity for. On more than a million external records, federated training makes the subgroup AUC audit look better while the screening decision it is supposed to justify gets worse for Black respondents. The paper shows exactly why the two readings disagree.",
     flow: [
       { label: "Train five federated strategies", note: "against a composition-matched centralised control, ten seeds" },
-      { label: "Validate externally", note: "BRFSS, 1,282,897 respondents, 819,294 with race recorded" },
+      { label: "Validate externally", note: "BRFSS, 1,282,897 respondents, 1,249,531 with race recorded" },
       { label: "Audit two ways", note: "within-group AUC, and who is flagged at a fixed screening capacity" },
       { label: "Decompose pooled AUC", note: "within-group terms versus the cross-group terms a threshold acts on" },
     ],
     figures: [
       {
         title: "White-Black gap, centralised control to FedAvg",
-        max: 0.04,
-        note: "The AUC gap shrinks while the sensitivity gap at fixed capacity widens: the same model, judged two ways.",
+        max: 0.1,
+        note: "The AUC gap shrinks while the sensitivity gap at 20% screening capacity widens: the same model, judged two ways.",
         bars: [
-          { label: "AUC gap, centralised", value: 0.0075, display: "0.0075" },
-          { label: "AUC gap, FedAvg", value: 0.0005, display: "0.0005" },
-          { label: "Sensitivity gap, centralised", value: 0.009, display: "0.009" },
-          { label: "Sensitivity gap, FedAvg", value: 0.034, display: "0.034", accent: true },
+          { label: "AUC gap, centralised", value: 0.0175, display: "0.0175" },
+          { label: "AUC gap, FedAvg", value: 0.0051, display: "0.0051" },
+          { label: "Sensitivity gap, centralised", value: 0.071, display: "0.071" },
+          { label: "Sensitivity gap, FedAvg", value: 0.091, display: "0.091", accent: true },
         ],
-      },
-    ],
-    paperFigures: [
-      {
-        file: "fig_auc_vs_tpr.png",
-        caption:
-          "The same federated model judged two ways against the composition-matched centralised control, over ten seeds: within-group AUC rises for Black, Hispanic and Asian respondents while sensitivity at 20% screening capacity falls.",
       },
     ],
     problem:
       "Does a subgroup AUC audit tell you what happens when a model is used at a fixed screening capacity?",
     approach:
-      "Five federated strategies for diabetes risk prediction are compared with a composition-matched centralised control over ten seeds, with external validation on BRFSS (n = 1,282,897; 819,294 with race recorded). An exact decomposition of pooled AUC separates within-group ranking terms from the cross-group terms a shared threshold acts on.",
+      "Five federated strategies for diabetes risk prediction are compared with a composition-matched centralised control over ten seeds, with external validation on BRFSS (n = 1,282,897; 1,249,531 with race recorded). An exact decomposition of pooled AUC separates within-group ranking terms from the cross-group terms a shared threshold acts on.",
     findings:
-      "FedAvg narrows the White-Black AUC gap from 0.0075 to 0.0005, yet under a race-blind top-q screening policy the White-Black sensitivity gap widens from 0.009 to 0.034, which is 542 fewer reference-positive Black respondents flagged per 100,000. The reversal holds at every capacity from 1% to 50%, for all five strategies.",
+      "FedAvg narrows the White-Black AUC gap from 0.0175 to 0.0051 and raises Black within-group AUC by 0.0063, yet under a race-blind top-q screening policy at 20% capacity Black sensitivity falls by 0.0222 and the White-Black sensitivity gap widens from 0.071 to 0.091, which is 437 fewer reference-positive Black respondents flagged per 100,000. The gap widens at every capacity from 1% to 50%, for all five strategies.",
     matters:
       "A subgroup audit reads the within-group terms while a shared threshold depends on the cross-group terms, and here the two move in opposite directions. Subgroup AUC alone can report an equity improvement while missing the allocation effect on the group it is meant to protect.",
     results: [
-      { value: "0.0075 → 0.0005", label: "White-Black AUC gap narrows" },
-      { value: "0.009 → 0.034", label: "White-Black sensitivity gap widens at fixed capacity" },
-      { value: "542", label: "fewer Black respondents flagged per 100,000" },
+      { value: "0.0175 → 0.0051", label: "White-Black AUC gap narrows" },
+      { value: "0.071 → 0.091", label: "White-Black sensitivity gap widens at 20% capacity" },
+      { value: "437", label: "fewer Black respondents flagged per 100,000" },
     ],
     links: [{ label: "Code and corrected results", href: "https://github.com/Rajveer-code/Federated-Diabetes" }],
     caveat:
-      "The AUC gains are small in magnitude. An earlier version of this pipeline had implementation defects; the repository documents them and the findings they retired.",
+      "The AUC gains are small, and the AUC gap narrows partly because White AUC falls. The reversal appears on the external cohort and not on the internal holdout, and with batch normalisation removed from both arms the Black sensitivity loss is no longer distinguishable from zero. These numbers use the external cohort as rebuilt after three coding errors were found, so they differ from the earlier manuscript; the repository documents the correction.",
   },
 
-  // Source: arXiv 2604.19298 abstract (arXiv API, 2026-10-19). arXiv preprint (TRUTH.md 2026-10-19 block).
+  // Source: arXiv 2604.19298v3 abstract (arXiv API, 2026-11-09) and IndiaFinBench/paper/arxiv tex (2026-10-27). arXiv preprint, retitled in v3.
   {
     slug: "indiafinbench",
-    order: 5,
-    title: "IndiaFinBench: An Evaluation Benchmark for Large Language Model Performance on Indian Financial Regulatory Text",
+    order: 6,
+    title: "Scoring-Rule Sensitivity in LLM Evaluation: Evidence from Indian Financial Regulatory Text",
     shortTitle: "IndiaFinBench",
     authors: "Rajveer Singh Pall",
     status: "arXiv preprint 2604.19298",
@@ -190,27 +187,38 @@ export const publications: Publication[] = [
     year: "2026",
     themes: ["evaluation", "nlp-llm", "finance"],
     oneLiner:
-      "A public benchmark of 406 expert-annotated questions on Indian financial regulation, with twelve LLMs evaluated zero-shot.",
+      "Scored two ways over the same predictions, twelve LLMs on a 406-item Indian regulatory benchmark show no positive rank correspondence.",
     plain:
-      "Financial NLP benchmarks are built almost entirely from Western sources such as SEC filings and US earnings reports. IndiaFinBench is written from regulation issued by SEBI and RBI, text those benchmarks do not cover, and it tests twelve LLMs on four kinds of question: interpreting a rule, doing the arithmetic it implies, spotting a contradiction, and placing a rule in time.",
+      "A leaderboard number comes from a model and a scoring rule together. IndiaFinBench, 406 expert-annotated questions on regulation issued by SEBI and RBI, holds every model answer fixed and changes only the rule that marks it. Between string matching and a cross-model judge, the ordering of the twelve LLMs shows no positive correspondence, and the model ranked last under strict scoring ties for first under a composite rule.",
     flow: [
-      { label: "Build the benchmark", note: "406 question-answer pairs from 192 SEBI and RBI documents" },
+      { label: "Build the benchmark", note: "406 items from 34 of 192 collected SEBI and RBI documents" },
       { label: "Four task types", note: "interpretation 174 · numerical 92 · contradiction 62 · temporal 78" },
-      { label: "Validate the labels", note: "a model-based second pass and a 180-item human agreement study" },
-      { label: "Evaluate twelve models", note: "zero-shot, with 10,000-resample bootstrap significance tests" },
+      { label: "Validate the labels", note: "90.7% model-based agreement on 150 items, 86.1% human agreement on 180" },
+      { label: "Score twelve models three ways", note: "strict matching, a cross-model judge and a composite, over the same predictions" },
     ],
-    figures: [],
-    problem: "How well do current LLMs handle Indian financial regulatory text, which existing financial benchmarks do not cover?",
+    figures: [
+      {
+        title: "Accuracy spread across twelve models, in points",
+        max: 16,
+        note: "The same predictions under three scoring rules.",
+        bars: [
+          { label: "Strict string matching", value: 14.5, display: "14.5", accent: true },
+          { label: "Cross-model judge only", value: 7.6, display: "7.6" },
+          { label: "Operational composite", value: 3.9, display: "3.9" },
+        ],
+      },
+    ],
+    problem: "What changes in an LLM evaluation when only the scoring rule changes and every prediction stays the same?",
     approach:
-      "406 expert-annotated question-answer pairs drawn from 192 SEBI and RBI documents span regulatory interpretation (174), numerical reasoning (92), contradiction detection (62) and temporal reasoning (78). Annotation quality is checked by a model-based secondary pass and a 180-item human inter-annotator study over three rounds. Twelve models are evaluated zero-shot.",
+      "406 expert-annotated items from 34 of 192 collected SEBI and RBI documents span regulatory interpretation (174), numerical reasoning (92), contradiction detection (62) and temporal reasoning (78). Twelve LLMs are scored zero-shot under strict four-stage string matching and under the verdicts of a cross-model judge that shares no model family with any evaluated system, plus one operational composite regime.",
     findings:
-      "Accuracy ranges from 70.4% (Gemma 4 E4B) to 89.7% (Gemini 2.5 Flash), and every model beats a non-specialist human baseline of 69.0%. Numerical reasoning separates the models most, with a 35.9-point spread. Bootstrap testing with 10,000 resamples finds three statistically distinct performance tiers.",
+      "The two primary regimes show no positive rank correspondence (Spearman ρ = −0.273, p = 0.39, not significant), and no model holds its rank across all three. Strict accuracy spans 75.12% to 89.66%, judge-only 87.19% to 94.83%, and the composite compresses the field to 94.1% to 98.0%, where DeepSeek-R1-Distill-Llama-70B ties for first despite ranking last under strict scoring. 148 of the 406 items are answered identically by all twelve models and separate no pair of systems.",
     matters:
-      "Regulatory text outside Western corpora is where a financial assistant would actually be deployed in India, and it now has a public test set with released model outputs.",
+      "A benchmark score depends on the rule that marked it, and nominal size is not discriminative coverage. Regulatory text outside Western corpora now has a public test set with released judge verdicts and predictions, so all three regimes can be reproduced.",
     results: [
+      { value: "ρ = −0.273", label: "strict against judge-only rank correlation (p = 0.39)" },
       { value: "406", label: "expert-annotated regulatory questions" },
-      { value: "70.4% to 89.7%", label: "zero-shot accuracy across twelve models" },
-      { value: "35.9 pts", label: "spread on numerical reasoning, the most discriminative task" },
+      { value: "148 / 406", label: "items that separate no pair of systems" },
     ],
     links: [
       { label: "arXiv 2604.19298", href: "https://arxiv.org/abs/2604.19298" },
@@ -220,13 +228,13 @@ export const publications: Publication[] = [
       { label: "Zenodo DOI", href: "https://doi.org/10.5281/zenodo.21739533" },
     ],
     caveat:
-      "Human inter-annotator agreement is lower than the model-based check (kappa 0.645 against 0.918 on contradiction detection), and the human baseline is a single non-specialist reference point.",
+      "With twelve models the rank tests have little power, so the paper does not claim the rankings are negatively related. The human reference is one non-specialist evaluator on 60 items (80.0%), and paired bootstrap tests find no significant difference against any model after multiplicity correction.",
   },
 
   // Source: application dossier §3 P9; IEEE Xplore page (date added 21 May 2026). Published.
   {
     slug: "diabetes-external-validation",
-    order: 4,
+    order: 5,
     title:
       "Comprehensive Evaluation of Machine Learning for Type 2 Diabetes Risk Prediction: Large-Scale External Validation and Fairness Analysis",
     shortTitle: "Diabetes External Validation",
@@ -282,7 +290,7 @@ export const publications: Publication[] = [
       "Pall, R. S., Yadav, S., Bhalerao, S., Sahu, S., Ahluwalia, R., & Awadhiya, B. (2026). Comprehensive evaluation of machine learning for type 2 diabetes risk prediction: Large-scale external validation and fairness analysis. CIPHER-2026. IEEE. https://doi.org/10.1109/CIPHER70417.2026.11523789",
   },
 
-  // Source: ddos_xdomain_paper/paper/manuscript.tex abstract (2026-08-22). In preparation; sole author (TRUTH.md 2026-10-19).
+  // Source: 4_P11_ConfidentlyWrong_CrossNetworkDoS_FINAL_2026-10-28.pdf. In preparation; sole author (TRUTH.md 2026-10-19). Repository public since the CV of 2026-11-05.
   {
     slug: "confidently-wrong",
     order: 3,
@@ -308,7 +316,7 @@ export const publications: Publication[] = [
       {
         file: "fig3_failure_decomposition.png",
         caption:
-          "How each testbed pair fails. Only one of twelve pairs sits in the threshold-limited region where recalibration can help; the rest lose their ranking.",
+          "Ranking loss against threshold loss for each testbed pair, with ranking loss measured as the drop in ROC-AUC. Only one of twelve pairs lies above the diagonal. Measured in macro-F1 instead, nine of twelve are ranking-dominated.",
       },
     ],
     problem:
@@ -316,19 +324,97 @@ export const publications: Publication[] = [
     approach:
       "Four model families are trained on four independently captured testbeds under a published common feature set, and every ordered pair of testbeds is evaluated over five seeds.",
     findings:
-      "Transfer does not decay toward chance; it passes through chance. 108 of 240 run-level evaluations score below ROC-AUC 0.5, and the worst reaches 0.0697, where negating the score would give 0.9303. Eleven of twelve testbed pairs fail at the ranking rather than the threshold. Retraining on ten balanced labelled target flows reaches median macro-F1 0.7253, against 0.3919 without adaptation.",
+      "Transfer does not decay toward chance; it passes through chance. 108 of 240 run-level evaluations score below ROC-AUC 0.5, three of the twelve ordered pairs do so in all four model families, and the worst pair for the primary model reaches 0.0697, where negating the score would give 0.9303. Nine to eleven of twelve pairs fail at the ranking rather than the threshold, depending on how the two losses are compared. Ten balanced labelled target flows lift median macro-F1 from 0.3919 to 0.7253 when added to the source data, and a classifier trained on those ten flows alone reaches 0.7852: the labels do the repair, not the source model.",
     matters:
       "Cross-network evaluation has to separate ranking failure from threshold failure, because the two admit different fixes.",
     results: [
       { value: "108 / 240", label: "evaluations below ROC-AUC 0.5" },
       { value: "0.0697", label: "worst ROC-AUC (0.9303 if negated)" },
-      { value: "11 / 12", label: "testbed pairs fail at the ranking" },
+      { value: "9 to 11 / 12", label: "testbed pairs fail at the ranking, by how the losses are compared" },
     ],
-    links: [],
-    absent: "The code stays private until the arXiv version is posted.",
+    links: [{ label: "Manuscript and code", href: "https://github.com/Rajveer-code/ddos-xdomain-paper" }],
   },
 
-  // Source: leaderboard-orderings/manuscript/tmlr/main.tex abstract and macros.tex (2026-10-04). Submitted, DMLR #282, 16 Oct 2026 (TRUTH.md 2026-10-19).
+  // Source: p1_arxiv.pdf (ddos_xdomain_paper/research-opportunities/p1, identical to the shortlist copy). In preparation: not on arXiv and no submission on record; CV lists it as a manuscript.
+  {
+    slug: "shift-alarm-safety-certificate",
+    order: 4,
+    title: "A Shift Alarm Is Not a Safety Certificate: Recall Certification for Cross-Testbed Intrusion Detectors",
+    shortTitle: "A Shift Alarm Is Not a Certificate",
+    authors: "Rajveer Singh Pall",
+    status: "In preparation",
+    statusKind: "preparation",
+    year: "2026",
+    themes: ["security", "deployment", "evaluation"],
+    oneLiner:
+      "Moved to a new network, detectors call 68% of real attack flows benign with high confidence, and label-free monitors can stay silent.",
+    plain:
+      "An intrusion detector moved to a different network has no attack labels there, so operators watch it with label-free monitors. This paper asks whether those monitors can vouch for it. Most of the damage is done before any attacker arrives, a constrained attacker widens the gap only where the detector still has room to fail, and the one check that reliably told the dangerous cases apart was a small labelled audit.",
+    flow: [
+      { label: "Transfer the detectors", note: "twelve ordered pairs, four models, five seeds, 240 configurations" },
+      { label: "Measure the latent miss rate", note: "real attack flows called benign at high confidence, no attacker" },
+      { label: "Attack within constraints", note: "query-only, up to 200 queries per flow, traffic-plausible changes" },
+      { label: "Test monitors and a defence", note: "ATC, confidence drift, conformal abstention, responder-side features" },
+      { label: "Price a labelled audit", note: "one-sided Clopper-Pearson bound on recall" },
+    ],
+    figures: [
+      {
+        title: "High-confidence miss rate with no attacker, by model",
+        max: 1,
+        note: "Mean over the whole matrix: 0.679.",
+        bars: [
+          { label: "Logistic regression", value: 0.8, display: "0.800", accent: true },
+          { label: "LightGBM", value: 0.707, display: "0.707" },
+          { label: "XGBoost", value: 0.685, display: "0.685" },
+          { label: "Random forest", value: 0.524, display: "0.524" },
+        ],
+      },
+      {
+        title: "How often an unsafe detector is accepted, in percent",
+        max: 16,
+        note: "Unsafe means true recall below 0.5. The monitor gate is counted over configurations and the audit over simulated audits. 0.03% is an empirical frequency on this benchmark, not a guarantee.",
+        bars: [
+          { label: "Gate that trusts the confidence monitors", value: 15, display: "15.0%", accent: true },
+          { label: "10-flow attack-reference audit", value: 0.03, display: "0.03%" },
+        ],
+      },
+    ],
+    paperFigures: [
+      {
+        file: "fig1_hcmr_decomposition.png",
+        caption:
+          "High-confidence miss rate on two transfers and four models: latent (no attack), projected into the feasible box (no search), and searched (full attack). Latent exposure dominates, and the search adds only where there is headroom.",
+      },
+      {
+        file: "fig6_silent_by_model.png",
+        caption:
+          "Fraction of the 240 configurations in which both confidence monitors stay silent, by model, without and with the attacker. Random forest is never silent.",
+      },
+    ],
+    problem:
+      "When a detector moves to a network with no attack labels, can label-free monitors tell whether it still catches attacks, and can a constrained attacker exploit what they miss?",
+    approach:
+      "Four NetFlow v2 datasets give twelve ordered transfers; four model families over five seeds give 240 configurations, which the paper reads as correlated rather than independent. The latent miss rate is measured on real flows. A query-only attacker limited to traffic-plausible feature changes then searches for high-confidence misses, and its effect is measured against the projected real flow rather than a filtered baseline.",
+    findings:
+      "With no attacker, the transferred detector labels a mean 68% of real attack flows benign at high confidence. The attacker pushes that rate above one half in 145 configurations, and in 74 of them both confidence monitors stay silent. It adds nothing where the detector is already saturated, and a random forest largely resists it. Watching responder-side features fails its pre-registered bar, and an approximate conformal drift alarm did not separate the cases, alarming on 0.92 of safe and 0.84 of unsafe configurations. A gate that trusts the monitors accepts an unsafe detector in 15.0% of configurations; a 10-flow attack-reference recall audit does so in 0.03% of simulated audits.",
+    matters:
+      "A shift alarm and a safety certificate are different things. Evidence that a transferred detector still works has to include labelled attacks, and the paper measures what that costs: cheap to flag a broken detector, expensive to clear a working one.",
+    results: [
+      { value: "68%", label: "of real attack flows called benign at high confidence, no attacker" },
+      { value: "74 / 145", label: "configurations past a 50% miss rate with both monitors silent" },
+      { value: "15.0% vs 0.03%", label: "unsafe detector accepted: monitor gate against 10-flow audit" },
+    ],
+    links: [
+      {
+        label: "Manuscript and code",
+        href: "https://github.com/Rajveer-code/ddos-xdomain-paper/tree/main/research-opportunities/p1",
+      },
+    ],
+    caveat:
+      "The paper claims no new theorem and no new monitor: the monitoring blindness and its formal statement are from Ahmed et al. (2026), and the audit is standard finite-sample statistics. Attacks are in feature space only, with no wire-level claim. The audit assumes known attacks can be replayed and certifies recall against that reference set only.",
+  },
+
+  // Source: 3_P14_WhichLeaderboardOrderingsSurvive_FINAL_2026-10-28.pdf (numbers unchanged from main.tex and macros.tex). Submitted, DMLR #282, 16 Oct 2026 (TRUTH.md 2026-10-19).
   {
     slug: "scorer-partial-identification",
     order: 1,
@@ -396,7 +482,7 @@ export const publications: Publication[] = [
   // Source: application dossier §3 P2. Under review (Journal of Housing Economics, TRUTH.md 2026-10-19); public SSRN version.
   {
     slug: "mortgage-disparities",
-    order: 6,
+    order: 7,
     title: "Persistent Racial Disparities in U.S. Mortgage Approval: Evidence from 42 Million Applications, 2020-2024",
     shortTitle: "Mortgage Disparities",
     authors: "Rajveer Singh Pall",
@@ -471,7 +557,7 @@ export const timeline = [
     question: "Do LLM benchmarks cover the regulation they would be deployed under?",
     title: "IndiaFinBench",
     theme: "Benchmark Evaluation",
-    text: "406 expert-annotated questions on SEBI and RBI regulation, released with code and model outputs. Twelve LLMs score 70.4% to 89.7% zero-shot, in three statistically distinct tiers.",
+    text: "406 expert-annotated questions on SEBI and RBI regulation, released with code and model outputs. Revised in October: under two scoring rules over the same predictions, twelve LLMs show no positive rank correspondence.",
     slug: "indiafinbench",
   },
   {
@@ -479,7 +565,7 @@ export const timeline = [
     question: "When a detector fails on a new network, is the threshold or the ranking broken?",
     title: "Confidently wrong detectors",
     theme: "Network Security",
-    text: "108 of 240 cross-network evaluations score below chance. Eleven of twelve testbed pairs fail at the ranking, where recalibration cannot help.",
+    text: "108 of 240 cross-network evaluations score below chance. Nine to eleven of twelve testbed pairs fail at the ranking, where recalibration cannot help.",
     slug: "confidently-wrong",
   },
   {
@@ -487,7 +573,7 @@ export const timeline = [
     question: "Can a fairness metric improve while the decision it justifies gets worse?",
     title: "Higher AUC, fewer cases flagged",
     theme: "Fairness",
-    text: "Federated screening narrows the White-Black AUC gap from 0.0075 to 0.0005 while the sensitivity gap at fixed capacity widens from 0.009 to 0.034. An exact decomposition shows why the two readings disagree.",
+    text: "Federated screening narrows the White-Black AUC gap from 0.0175 to 0.0051 while the sensitivity gap at 20% capacity widens from 0.071 to 0.091. An exact decomposition shows why the two readings disagree.",
     slug: "subgroup-fairness-reversal",
   },
   {
@@ -497,6 +583,14 @@ export const timeline = [
     theme: "Benchmark Evaluation",
     text: "On the archived MATH-Hard board, a 400-item human audit certifies 174 of 351 pairwise orderings among 27 models under one stated assumption, and none without it.",
     slug: "scorer-partial-identification",
+  },
+  {
+    period: "Oct 2026",
+    question: "Can a label-free monitor vouch for a detector on a new network?",
+    title: "A shift alarm is not a certificate",
+    theme: "Network Security",
+    text: "Detectors moved to a new network call 68% of real attack flows benign at high confidence, and confidence monitors can stay silent. A small labelled audit is what separated the dangerous cases.",
+    slug: "shift-alarm-safety-certificate",
   },
   {
     period: "Next",
@@ -526,6 +620,12 @@ export const openScience: {
       { label: "Results", href: "https://huggingface.co/datasets/Rajveer-code/flipbudget-results" },
       { label: "Leaderboard", href: "https://huggingface.co/spaces/Rajveer-code/flipbudget-leaderboard" },
     ],
+  },
+  {
+    name: "ddos-xdomain-paper",
+    kind: "Manuscripts · Code · Results",
+    text: "Both network-security papers: the cross-network transfer study and the recall-certification audit, with committed result files and a number checker.",
+    links: [{ label: "GitHub", href: "https://github.com/Rajveer-code/ddos-xdomain-paper" }],
   },
   {
     name: "trustshift",
@@ -580,7 +680,7 @@ export const openScience: {
 ];
 
 export const impact = [
-  { value: "6", label: "papers: 1 published, 3 submitted or under review, 1 preprint" },
+  { value: "7", label: "papers: 1 published, 2 submitted or under review, 1 preprint, 3 in preparation" },
   { value: "351", label: "leaderboard orderings tested against a human audit" },
   { value: "42M", label: "mortgage applications analysed" },
   { value: "1.28M", label: "records in external clinical validation" },
@@ -614,11 +714,17 @@ export const service = [
 export const news: { date: string; text: string; href?: string }[] = [
   {
     date: "Oct 2026",
-    text: "Submitted “Which Leaderboard Orderings Survive a Human Reader?” to DMLR.",
+    text: "Posted a substantially revised IndiaFinBench on arXiv, retitled “Scoring-Rule Sensitivity in LLM Evaluation.”",
+    href: "https://arxiv.org/abs/2604.19298",
   },
   {
-    date: "Sep 2026",
-    text: "Submitted the subgroup fairness reversal paper (federated diabetes screening) to the ML4H 2026 Findings track.",
+    date: "Oct 2026",
+    text: "Released the manuscript and code for “A Shift Alarm Is Not a Safety Certificate.”",
+    href: "https://github.com/Rajveer-code/ddos-xdomain-paper/tree/main/research-opportunities/p1",
+  },
+  {
+    date: "Oct 2026",
+    text: "Submitted “Which Leaderboard Orderings Survive a Human Reader?” to DMLR.",
   },
   {
     date: "Sep 2026",

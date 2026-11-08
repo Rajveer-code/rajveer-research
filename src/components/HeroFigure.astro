@@ -27,33 +27,33 @@ const ax = (auc: number) => 40 + auc * 640;
       <div class="hf-frame">
         {/* ============ SUBGROUP FAIRNESS REVERSAL: the audit improves, the decision worsens ============ */}
         {slug === "subgroup-fairness-reversal" && (
-          <svg class="hf-svg" viewBox="0 0 720 380" role="img" aria-label="The White-Black AUC gap narrows from 0.0075 to 0.0005 under FedAvg, while the sensitivity gap at fixed screening capacity widens from 0.009 to 0.034.">
+          <svg class="hf-svg" viewBox="0 0 720 380" role="img" aria-label="The White-Black AUC gap narrows from 0.0175 to 0.0051 under FedAvg, while the sensitivity gap at 20% screening capacity widens from 0.071 to 0.091.">
             <text x="24" y="34" class="eyebrow">THE AUDIT · WHITE-BLACK AUC GAP</text>
             <text x="24" y="72" class="mini">Centralised control</text>
-            <rect x="24" y="80" width={0.0075 / 0.01 * 300} height="22" rx="2" class="fill-hairS" />
-            <text x={24 + 0.0075 / 0.01 * 300 + 10} y="96" class="mono mini">0.0075</text>
+            <rect x="24" y="80" width={0.0175 / 0.02 * 260} height="22" rx="2" class="fill-hairS" />
+            <text x={24 + 0.0175 / 0.02 * 260 + 10} y="96" class="mono mini">0.0175</text>
             <text x="24" y="132" class="mini">FedAvg</text>
-            <rect x="24" y="140" width={0.0005 / 0.01 * 300} height="22" rx="2" class="fill-verified" />
-            <text x={24 + 0.0005 / 0.01 * 300 + 10} y="156" class="mono mini">0.0005</text>
+            <rect x="24" y="140" width={0.0051 / 0.02 * 260} height="22" rx="2" class="fill-verified" />
+            <text x={24 + 0.0051 / 0.02 * 260 + 10} y="156" class="mono mini">0.0051</text>
             <text x="24" y="196" class="mini fill-verified-t">Gap narrows: the audit looks fairer</text>
 
             <line x1="360" y1="20" x2="360" y2="206" class="stroke-hair" stroke-dasharray="3 4" />
 
             <text x="384" y="34" class="eyebrow">THE DECISION · SENSITIVITY GAP</text>
-            <text x="384" y="50" class="tiny muted">race-blind screening at fixed capacity</text>
+            <text x="384" y="50" class="tiny muted">race-blind screening at 20% capacity</text>
             <text x="384" y="72" class="mini">Centralised control</text>
-            <rect x="384" y="80" width={0.009 / 0.04 * 300} height="22" rx="2" class="fill-hairS" />
-            <text x={384 + 0.009 / 0.04 * 300 + 10} y="96" class="mono mini">0.009</text>
+            <rect x="384" y="80" width={0.071 / 0.1 * 300} height="22" rx="2" class="fill-hairS" />
+            <text x={384 + 0.071 / 0.1 * 300 + 10} y="96" class="mono mini">0.071</text>
             <text x="384" y="132" class="mini">FedAvg</text>
-            <rect x="384" y="140" width={0.034 / 0.04 * 300} height="22" rx="2" class="fill-bad" />
-            <text x={384 + 0.034 / 0.04 * 300 - 8} y="156" class="mono mini fill-paper-t" text-anchor="end">0.034</text>
+            <rect x="384" y="140" width={0.091 / 0.1 * 300} height="22" rx="2" class="fill-bad" />
+            <text x={384 + 0.091 / 0.1 * 300 - 8} y="156" class="mono mini fill-paper-t" text-anchor="end">0.091</text>
             <text x="384" y="196" class="mini fill-bad-t">Gap widens: fewer Black respondents flagged</text>
 
             <rect x="24" y="236" width="672" height="120" rx="8" class="fill-recessed" />
-            <text x="48" y="304" class="big-num fill-bad-t">542</text>
+            <text x="48" y="304" class="big-num fill-bad-t">437</text>
             <text x="126" y="288" class="lbl">fewer reference-positive Black respondents flagged per 100,000</text>
-            <text x="126" y="310" class="small">under FedAvg, against the composition-matched centralised control</text>
-            <text x="48" y="340" class="small">The reversal holds at every screening capacity from 1% to 50%, for all five federated strategies.</text>
+            <text x="126" y="310" class="small">under FedAvg at 20% capacity, against the composition-matched centralised control</text>
+            <text x="48" y="340" class="small">The gap widens at every screening capacity from 1% to 50%, for all five federated strategies.</text>
           </svg>
         )}
 
@@ -91,7 +91,7 @@ const ax = (auc: number) => 40 + auc * 640;
 
         {/* ============ CONFIDENTLY WRONG: through chance, not towards it ============ */}
         {slug === "confidently-wrong" && (
-          <svg class="hf-svg" viewBox="0 0 720 390" role="img" aria-label="108 of 240 cross-network evaluations score below ROC-AUC 0.5; the worst is 0.0697, which is 0.9303 if the score is negated; 11 of 12 testbed pairs fail at the ranking.">
+          <svg class="hf-svg" viewBox="0 0 720 400" role="img" aria-label="108 of 240 cross-network evaluations score below ROC-AUC 0.5; the worst is 0.0697, which is 0.9303 if the score is negated; nine to eleven of 12 testbed pairs fail at the ranking.">
             <text x="24" y="34" class="eyebrow">ROC-AUC OF DETECTORS MOVED TO A NEW NETWORK</text>
             <text x="360" y="52" class="mono tiny fill-signal-t" text-anchor="middle">negate the score and the same detector ranks well</text>
             <rect x="40" y="96" width="320" height="54" class="fill-awash" />
@@ -111,15 +111,48 @@ const ax = (auc: number) => 40 + auc * 640;
               <rect x={e.x} y={e.y} width="8" height="8" class={e.bad ? "cell-bad" : "cell"} />
             ))}
 
-            <text x="40" y="316" class="eyebrow">11 OF 12 TESTBED PAIRS FAIL AT THE RANKING</text>
+            <text x="40" y="316" class="eyebrow">9 TO 11 OF 12 TESTBED PAIRS FAIL AT THE RANKING</text>
             {Array.from({ length: 12 }, (_, k) => (
-              <rect x={40 + k * 24} y="328" width="18" height="18" rx="2" class={k < 11 ? "cell-bad" : "cell cell-open"} />
+              <rect x={40 + k * 24} y="328" width="18" height="18" rx="2" class={k < 9 ? "cell-bad" : k < 11 ? "cell cell-open" : "cell"} />
             ))}
-            <text x="40" y="370" class="tiny muted">The open square: the one pair where recalibration can help.</text>
+            <text x="40" y="370" class="tiny muted">Nine pairs by macro-F1, eleven by the drop in ROC-AUC.</text>
 
             <text x="420" y="316" class="eyebrow">TEN LABELLED TARGET FLOWS</text>
             <text x="420" y="342" class="small">median macro-F1, no adaptation: <tspan class="mono">0.3919</tspan></text>
-            <text x="420" y="364" class="small">after retraining on them: <tspan class="mono fill-signal-t">0.7253</tspan></text>
+            <text x="420" y="364" class="small">added to the source data: <tspan class="mono">0.7253</tspan></text>
+            <text x="420" y="386" class="small">used alone: <tspan class="mono fill-signal-t">0.7852</tspan></text>
+          </svg>
+        )}
+
+        {/* ============ SHIFT ALARM: the monitor reports perfect over a detector that catches nothing ============ */}
+        {slug === "shift-alarm-safety-certificate" && (
+          <svg class="hf-svg" viewBox="0 0 720 410" role="img" aria-label="On one configuration under attack, the monitor estimates 0.999 accuracy while attack recall is 0.000. Across 240 configurations, detectors call a mean 68 percent of real attack flows benign at high confidence. A gate that trusts the monitors accepts an unsafe detector in 15.0 percent of configurations; a 10-flow audit does so in 0.03 percent of simulated audits.">
+            <text x="24" y="34" class="eyebrow">WHAT THE MONITOR ESTIMATES</text>
+            <rect x="24" y="46" width="312" height="92" rx="8" class="fill-vwash stroke-verified" />
+            <text x="180" y="94" class="big-num fill-verified-t" text-anchor="middle">0.999</text>
+            <text x="180" y="122" class="mini" text-anchor="middle">ATC-estimated accuracy</text>
+
+            <text x="384" y="34" class="eyebrow">WHAT THE DETECTOR DOES</text>
+            <rect x="384" y="46" width="312" height="92" rx="8" class="fill-awash stroke-bad" />
+            <text x="540" y="94" class="big-num fill-bad-t" text-anchor="middle">0.000</text>
+            <text x="540" y="122" class="mini" text-anchor="middle">attack recall</text>
+            <text x="360" y="160" class="tiny muted" text-anchor="middle">One configuration under attack: BoT-IoT to CSE-CIC-IDS2018, logistic regression.</text>
+
+            <text x="24" y="196" class="eyebrow">ACROSS 240 CONFIGURATIONS</text>
+            <rect x="24" y="208" width="672" height="84" rx="8" class="fill-recessed" />
+            <text x="48" y="262" class="big-num fill-bad-t">68%</text>
+            <text x="126" y="236" class="lbl">of real attack flows called benign at high confidence</text>
+            <text x="126" y="258" class="small">mean latent rate, before any attacker acts</text>
+            <text x="126" y="278" class="small">under attack, both monitors stay silent in 74 of the 145 configurations past a 50% miss rate</text>
+
+            <text x="24" y="322" class="eyebrow">HOW OFTEN AN UNSAFE DETECTOR IS ACCEPTED</text>
+            <text x="24" y="348" class="mini">Gate that trusts the monitors</text>
+            <rect x="290" y="336" width="340" height="16" rx="2" class="fill-bad" />
+            <text x="640" y="349" class="mono mini">15.0%</text>
+            <text x="24" y="376" class="mini">10-flow attack-reference audit</text>
+            <rect x="290" y="364" width="2" height="16" rx="1" class="fill-signal" />
+            <text x="300" y="377" class="mono mini fill-signal-t">0.03%</text>
+            <text x="24" y="400" class="tiny muted">0.03% is an empirical frequency on this benchmark, not a guarantee.</text>
           </svg>
         )}
 
