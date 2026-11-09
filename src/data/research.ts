@@ -56,6 +56,12 @@ export interface Publication {
   order: number;
   title: string;
   shortTitle: string;
+  /** Search result title when the short title drops the words people search for. */
+  seoTitle?: string;
+  /** Last substantive change to this paper's page (YYYY-MM-DD): the sitemap lastmod. */
+  updated: string;
+  /** First public date (YYYY-MM-DD), published work and preprints only. */
+  datePublished?: string;
   authors: string;
   status: string;
   statusKind: StatusKind;
@@ -129,6 +135,8 @@ export const publications: Publication[] = [
     title:
       "Higher AUC, Fewer Cases Flagged: Subgroup Fairness Metrics Can Reverse at the Decision Threshold in Federated Diabetes Screening",
     shortTitle: "Higher AUC, Fewer Cases Flagged",
+    seoTitle: "Higher AUC, Fewer Cases Flagged: Federated Screening",
+    updated: "2026-11-09",
     authors: "Rajveer Singh Pall",
     status: "In preparation",
     statusKind: "preparation",
@@ -181,6 +189,9 @@ export const publications: Publication[] = [
     order: 6,
     title: "Scoring-Rule Sensitivity in LLM Evaluation: Evidence from Indian Financial Regulatory Text",
     shortTitle: "IndiaFinBench",
+    seoTitle: "IndiaFinBench: Scoring-Rule Sensitivity in LLM Evaluation",
+    updated: "2026-11-09",
+    datePublished: "2026-04-21",
     authors: "Rajveer Singh Pall",
     status: "arXiv preprint 2604.19298",
     statusKind: "preprint",
@@ -238,6 +249,9 @@ export const publications: Publication[] = [
     title:
       "Comprehensive Evaluation of Machine Learning for Type 2 Diabetes Risk Prediction: Large-Scale External Validation and Fairness Analysis",
     shortTitle: "Diabetes External Validation",
+    seoTitle: "Type 2 Diabetes ML: External Validation and Fairness",
+    updated: "2026-10-19",
+    datePublished: "2026-05-21",
     authors: "Rajveer Singh Pall, Sameer Yadav, Siddharth Bhalerao, Sourabh Sahu, Ritu Ahluwalia, Bhaskar Awadhiya",
     status: "Published · IEEE Xplore (CIPHER-2026)",
     statusKind: "published",
@@ -296,6 +310,8 @@ export const publications: Publication[] = [
     order: 3,
     title: "Confidently Wrong: Ranking Inversion in Cross-Network Denial-of-Service Detection",
     shortTitle: "Confidently Wrong",
+    seoTitle: "Confidently Wrong: Cross-Network DoS Detection",
+    updated: "2026-11-09",
     authors: "Rajveer Singh Pall",
     status: "In preparation",
     statusKind: "preparation",
@@ -341,6 +357,8 @@ export const publications: Publication[] = [
     order: 4,
     title: "A Shift Alarm Is Not a Safety Certificate: Recall Certification for Cross-Testbed Intrusion Detectors",
     shortTitle: "A Shift Alarm Is Not a Certificate",
+    seoTitle: "A Shift Alarm Is Not a Safety Certificate",
+    updated: "2026-11-09",
     authors: "Rajveer Singh Pall",
     status: "In preparation",
     statusKind: "preparation",
@@ -402,7 +420,7 @@ export const publications: Publication[] = [
     results: [
       { value: "68%", label: "of real attack flows called benign at high confidence, no attacker" },
       { value: "74 / 145", label: "configurations past a 50% miss rate with both monitors silent" },
-      { value: "15.0% vs 0.03%", label: "unsafe detector accepted: monitor gate against 10-flow audit" },
+      { value: "0.03%", label: "of simulated 10-flow audits accept an unsafe detector, against 15.0% of configurations for the monitor gate" },
     ],
     links: [
       {
@@ -420,6 +438,8 @@ export const publications: Publication[] = [
     order: 1,
     title: "Which Leaderboard Orderings Survive a Human Reader?",
     shortTitle: "Which Orderings Survive?",
+    seoTitle: "Which Leaderboard Orderings Survive a Human Reader?",
+    updated: "2026-10-19",
     authors: "Rajveer Singh Pall",
     status: "Submitted · DMLR",
     statusKind: "submitted",
@@ -485,6 +505,8 @@ export const publications: Publication[] = [
     order: 7,
     title: "Persistent Racial Disparities in U.S. Mortgage Approval: Evidence from 42 Million Applications, 2020-2024",
     shortTitle: "Mortgage Disparities",
+    seoTitle: "Racial Disparities in U.S. Mortgage Approval, 2020-2024",
+    updated: "2026-10-19",
     authors: "Rajveer Singh Pall",
     status: "Under review · Journal of Housing Economics",
     statusKind: "review",
@@ -673,7 +695,6 @@ export const openScience: {
   {
     name: "hmda-racial-disparities",
     kind: "Replication code · Lending",
-    wide: true,
     text: "The pipeline that regenerates the mortgage-disparity results from their result files.",
     links: [{ label: "GitHub", href: "https://github.com/Rajveer-code/hmda-racial-disparities" }],
   },
@@ -696,6 +717,7 @@ export const identity = {
   expected: "Expected 2027",
   goal: "Applying to MS programs in Computer Science and Machine Learning for Fall 2027",
   email: "rajveerpall04@gmail.com",
+  portfolio: "https://rajveer-code.github.io/",
   links: [
     { label: "Google Scholar", href: "https://scholar.google.com/citations?hl=en&user=47CvVCcAAAAJ" },
     { label: "GitHub", href: "https://github.com/Rajveer-code" },

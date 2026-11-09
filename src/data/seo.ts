@@ -15,6 +15,16 @@ export const paperPath = (p: Publication): string => `/research/${p.slug}/`;
 
 export const papersInOrder: Publication[] = [...publications].sort((a, b) => a.order - b.order);
 
+/** Most recent substantive change across the papers: lastmod for the listing pages. */
+export const latestUpdate = papersInOrder.map((p) => p.updated).sort().at(-1)!;
+
+/** Search result title: the searchable title, with the author when it still fits in 60 characters. */
+export const paperTitle = (p: Publication): string => {
+  const base = p.seoTitle ?? p.shortTitle;
+  const withName = `${base} · Rajveer Singh Pall`;
+  return withName.length <= 60 ? withName : base;
+};
+
 /** "By Rajveer Singh Pall, 2026." with co-authors named up to two, "et al." beyond. */
 export const byline = (p: Publication): string => {
   const names = p.authors.split(", ");

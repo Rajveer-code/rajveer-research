@@ -7,6 +7,7 @@ import "@fontsource/fragment-mono";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import { identity } from "../data/research";
+import headlineFont from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
 import { absolute, PERSON_ID, WEBSITE_ID, SITE_NAME } from "../data/seo";
 
 interface Props {
@@ -22,6 +23,8 @@ interface Props {
   citationTitle?: string;
   citationAuthors?: string[];
   citationDate?: string;
+  citationDoi?: string;
+  citationArxivId?: string;
 }
 
 const {
@@ -35,6 +38,8 @@ const {
   citationTitle,
   citationAuthors,
   citationDate,
+  citationDoi,
+  citationArxivId,
 } = Astro.props;
 
 const canonical = absolute(Astro.url.pathname);
@@ -44,7 +49,12 @@ const person = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: identity.name,
+  alternateName: ["Rajveer Pall", "R. S. Pall", "Rajveer-code"],
+  givenName: "Rajveer",
+  additionalName: "Singh",
+  familyName: "Pall",
   url: absolute("/"),
+  image: absolute("/rajveer-singh-pall.jpg"),
   jobTitle: "AI Researcher",
   description:
     "AI researcher studying whether machine learning results mean what they claim: benchmark evaluation, fairness at the decision threshold, and external validation.",
@@ -58,9 +68,12 @@ const person = {
     "Algorithmic fairness",
     "External validation",
     "Distribution shift",
+    "LLM evaluation",
+    "AI security",
   ],
+  identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0001-6762-6134" },
   email: `mailto:${identity.email}`,
-  sameAs: identity.links.map((l) => l.href),
+  sameAs: [...identity.links.map((l) => l.href), identity.portfolio],
 };
 
 const website = {
@@ -94,6 +107,7 @@ const graph = JSON.stringify({
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <meta name="theme-color" content="#fbfaf7" />
     <link rel="canonical" href={canonical} />
+    <link rel="preload" as="font" type="font/woff2" href={headlineFont} crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -101,6 +115,8 @@ const graph = JSON.stringify({
     {citationAuthors && citationAuthors.map((a) => <meta name="citation_author" content={a} />)}
     {citationDate && <meta name="citation_publication_date" content={citationDate} />}
     {citationTitle && <meta name="citation_abstract_html_url" content={canonical} />}
+    {citationDoi && <meta name="citation_doi" content={citationDoi} />}
+    {citationArxivId && <meta name="citation_arxiv_id" content={citationArxivId} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="en_US" />

@@ -13,7 +13,7 @@ import Impact from "../components/Impact.astro";
 import FutureVision from "../components/FutureVision.astro";
 import News from "../components/News.astro";
 import Contact from "../components/Contact.astro";
-import { absolute, PERSON_ID, WEBSITE_ID } from "../data/seo";
+import { absolute, latestUpdate, PERSON_ID, WEBSITE_ID } from "../data/seo";
 
 const title = "Rajveer Singh Pall · Trustworthy Machine Learning Research";
 const description =
@@ -26,6 +26,7 @@ const profilePage = {
   name: title,
   description,
   inLanguage: "en",
+  dateModified: latestUpdate,
   mainEntity: { "@id": PERSON_ID },
   isPartOf: { "@id": WEBSITE_ID },
 };

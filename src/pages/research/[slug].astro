@@ -17,6 +17,7 @@ import {
   paperDescription,
   paperPath,
   papersInOrder,
+  paperTitle,
   workIdentifiers,
   PERSON_ID,
   WEBSITE_ID,
@@ -66,6 +67,8 @@ const url = absolute(paperPath(pub));
 const description = paperDescription(pub);
 const ogImage = `/og/${pub.slug}.png`;
 const sameAs = workIdentifiers(pub);
+const workDoi = sameAs.find((u) => u.includes("doi.org"))?.split("doi.org/")[1];
+const arxivId = sameAs.find((u) => u.includes("arxiv.org"))?.split("/abs/")[1];
 
 const article = {
   "@type": "ScholarlyArticle",
@@ -82,6 +85,8 @@ const article = {
     .map((name) => (name === "Rajveer Singh Pall" ? { "@id": PERSON_ID } : { "@type": "Person", name })),
   creativeWorkStatus: pub.status,
   copyrightYear: Number(pub.year),
+  ...(pub.datePublished && { datePublished: pub.datePublished }),
+  dateModified: pub.updated,
   keywords: pub.themes.map((t) => THEME_LABELS[t]).join(", "),
   inLanguage: "en",
   image: absolute(ogImage),
@@ -101,7 +106,7 @@ const breadcrumbs = {
 ---
 
 <Base
-  title={`${pub.shortTitle} · Rajveer Singh Pall`}
+  title={paperTitle(pub)}
   description={description}
   ogType="article"
   ogImage={ogImage}
@@ -109,7 +114,9 @@ const breadcrumbs = {
   jsonLd={[article, breadcrumbs]}
   citationTitle={citable ? pub.title : undefined}
   citationAuthors={citable ? pub.authors.split(", ") : undefined}
-  citationDate={citable ? pub.year : undefined}
+  citationDate={citable ? pub.datePublished?.replaceAll("-", "/") : undefined}
+  citationDoi={pub.statusKind === "published" ? workDoi : undefined}
+  citationArxivId={citable ? arxivId : undefined}
 >
   <Nav />
   <main id="main" tabindex="-1">
