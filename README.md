@@ -9,7 +9,7 @@ Live: https://rajveer-research.vercel.app
 
 ## Homepage
 
-Hero (with current status and latest news) → three findings → research vision →
+Hero (name and portrait, the seven papers as a table of contents, current status and latest news) → three findings → research vision →
 **flagship: which MATH-Hard leaderboard orderings survive a human reader**, with
 its discovery figure and method flow → research trajectory → research map (nine themes; a readable list on
 phones) → publications with a status filter → research infrastructure → output
@@ -46,14 +46,15 @@ section appears only when the paper has content for it:
 ## Search and sharing
 
 - Every page has a unique title, a 70 to 160 character description, a self-referencing
-  canonical URL, one h1 and an unbroken heading outline.
+  canonical URL, one h1 and an unbroken heading outline. Paper titles use the words people
+  search for (`seoTitle`), and the home h1 carries the full name.
 - Structured data (one JSON-LD graph per page): Person and WebSite everywhere,
   ProfilePage on the home page, ScholarlyArticle and BreadcrumbList on paper pages,
   CollectionPage on /research/.
-- `sitemap.xml` and `llms.txt` are generated from the paper data at build time;
+- `sitemap.xml` (with real per-page `lastmod`) and `llms.txt` are generated from the paper data at build time;
   `robots.txt` allows all crawlers and points to the sitemap.
 - Every paper has its own 1200x630 share image (`public/og/<slug>.png`).
-- `vercel.json` sends slashless URLs and retired or renamed paper URLs to the canonical
+- `vercel.json` sets security headers and sends slashless URLs and retired or renamed paper URLs to the canonical
   URL with a permanent (308) redirect. Renaming a slug needs a new redirect there.
 
 ## Motion and accessibility

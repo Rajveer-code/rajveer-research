@@ -43,7 +43,9 @@ Design system: "Laboratory Paper" (`src/styles/tokens.css`), light only.
 8. Verify UI at desktop and 375 px with a clean console before claiming done.
 9. SEO: every page keeps a unique title (<= 60), description (70 to 160), canonical, one h1 and no heading
    skips. A renamed or removed paper URL needs a permanent redirect in `vercel.json`. After adding a
-   paper, rerun `node scripts/build-og.mjs` so its share image exists.
+   paper, rerun `node scripts/build-og.mjs` so its share image exists. Each paper sets `seoTitle` (the words people
+   search for, at most 60 characters) and `updated` (the sitemap lastmod: change it only when the page content changes).
+   The home h1 carries the full name. `public/rajveer-singh-pall.jpg` is the Person image: keep the URL stable.
 10. No LocalBusiness or other schema that does not describe the page: this is a personal research site.
 
 ## PATHS
