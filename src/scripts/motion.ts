@@ -187,22 +187,26 @@ function heroEntrance(): void {
   const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
   if (headline) {
-    const split = SplitText.create(headline, { type: "lines", mask: "lines" });
+    const split = SplitText.create(headline, { type: "lines", mask: "lines", aria: "none" });
     splits.push(split);
     gsap.set(headline, { opacity: 1 });
     tl.from(split.lines, {
       yPercent: 115,
       duration: 1.1,
       stagger: 0.09,
+      // back to normal flow, so a later resize re-wraps the text
+      onComplete: () => split.revert(),
     });
   }
 
-  tl.fromTo(
-    rest,
-    { opacity: 0, y: 24 },
-    { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 },
-    headline ? "-=0.7" : 0,
-  );
+  if (rest.length) {
+    tl.fromTo(
+      rest,
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 },
+      headline ? "-=0.7" : 0,
+    );
+  }
 }
 
 /** Homepage section titles: masked line reveal as they enter the viewport. */
@@ -219,6 +223,7 @@ function titleReveals(): void {
         stagger: 0.08,
         immediateRender: false, // never leave titles hidden if scrolled past
         scrollTrigger: { trigger: el, start: "top 86%", once: true },
+        onComplete: () => split.revert(), // back to normal flow for later resizes
       });
     });
 }
