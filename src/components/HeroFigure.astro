@@ -24,7 +24,7 @@ const ax = (auc: number) => 40 + auc * 640;
 {
   caption && (
     <figure class="hf">
-      <div class="hf-frame">
+      <div class="hf-frame" tabindex="0" role="group" aria-label="Discovery figure">
         {/* ============ SUBGROUP FAIRNESS REVERSAL: the audit improves, the decision worsens ============ */}
         {slug === "subgroup-fairness-reversal" && (
           <svg class="hf-svg" viewBox="0 0 720 380" role="img" aria-label="The White-Black AUC gap narrows from 0.0175 to 0.0051 under FedAvg, while the sensitivity gap at 20% screening capacity widens from 0.071 to 0.091.">
