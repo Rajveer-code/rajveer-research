@@ -127,4 +127,23 @@ import { timeline } from "../data/research";
   .entry-title a:hover { color: var(--signal); }
 
   .entry-text { color: var(--ink-2); }
+
+  /* wide screens: the question on the left, what came of it on the right */
+  @media (min-width: 900px) {
+    .timeline {
+      max-width: none;
+      gap: var(--space-12);
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: var(--space-12);
+    }
+
+    .entry-head { grid-column: 1; grid-row: 1; }
+    .entry-question { grid-column: 1; grid-row: 2 / span 2; margin: 0; }
+    .entry-title { grid-column: 2; grid-row: 1 / span 2; }
+    .entry-text { grid-column: 2; grid-row: 3; }
+  }
 </style>

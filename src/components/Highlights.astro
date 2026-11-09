@@ -101,11 +101,14 @@ const highlights = [
 
   .hl-top {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-4);
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
     margin-bottom: var(--space-2);
   }
+
+  .hl-top .status { white-space: nowrap; }
 
   .hl-tag { color: var(--signal); }
 

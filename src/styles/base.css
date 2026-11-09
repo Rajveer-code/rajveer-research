@@ -192,11 +192,13 @@ html.js [data-reveal] {
 #publications::before, #open-science::before, #impact::before,
 #future::before, #news::before, #contact::before {
   position: absolute;
-  top: var(--space-12);
+  top: var(--ghost-top, var(--space-12));
   right: var(--gutter);
   z-index: 0;
-  font-family: var(--font-mono);
-  font-size: clamp(4.5rem, 11vw, 10rem);
+  font-family: var(--font-serif);
+  font-size: var(--ghost-size, clamp(4.5rem, 11vw, 10rem));
+  font-weight: 300;
+  font-variant-numeric: lining-nums;
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 1px var(--hairline-strong);
@@ -214,6 +216,25 @@ html.js [data-reveal] {
 #future::before { content: "08"; }
 #news::before { content: "09"; }
 #contact::before { content: "10"; }
+
+/* Phones: the numeral sits above the section label instead of over it */
+@media (max-width: 720px) {
+  :root {
+    --ghost-top: var(--space-4);
+    --ghost-size: 3.5rem;
+  }
+}
+
+/* In-page jumps land below the sticky navigation */
+html { scroll-padding-top: 7rem; }
+
+a, button { touch-action: manipulation; }
+
+/* Compact navigation links keep a usable hit area */
+.breadcrumb a, a.back {
+  display: inline-block;
+  padding-block: var(--space-1);
+}
 
 /* Paper grain — barely-there tactility over the whole field */
 body::after {

@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../assets/rajveer-singh-pall.jpg";
 import { identity, publications, service } from "../data/research";
 
 const count = (kind: string) => publications.filter((p) => p.statusKind === kind).length;
@@ -8,6 +10,7 @@ const count = (kind: string) => publications.filter((p) => p.statusKind === kind
   <div class="contact-grid">
     <div data-reveal>
       <h2 class="label-mono section-eyebrow">About</h2>
+      <Image class="about-portrait" src={portrait} alt="Portrait of Rajveer Singh Pall" width={144} height={144} densities={[1, 2]} />
       <p class="about-text">
         I am <strong>{identity.name}</strong>, an AI researcher studying whether
         machine learning results mean what they claim, from scoring rules in LLM
@@ -179,16 +182,27 @@ const count = (kind: string) => publications.filter((p) => p.statusKind === kind
     padding-bottom: env(safe-area-inset-bottom);
   }
 
+  .contact :global(.about-portrait) {
+    float: left;
+    width: 7.5rem;
+    height: 7.5rem;
+    margin: 0.4rem var(--space-6) var(--space-2) 0;
+    border-radius: var(--radius-2);
+  }
+
+  .about-facts { clear: both; }
+
   .footer-wordmark-wrap {
     padding-top: var(--space-16);
-    margin-bottom: calc(-0.18 * clamp(4rem, 13vw, 12rem));
+    container-type: inline-size;
   }
 
   .footer-wordmark {
     display: block;
     font-family: var(--font-serif);
-    font-size: clamp(4rem, 13vw, 12rem);
+    font-size: 13.4cqi; /* the full name spans the column at any width */
     line-height: 0.95;
+    margin-bottom: -0.18em;
     letter-spacing: var(--tracking-display);
     white-space: nowrap;
     color: transparent;

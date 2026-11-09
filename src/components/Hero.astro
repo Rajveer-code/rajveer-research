@@ -1,5 +1,7 @@
 ---
-import { identity, news, publications } from "../data/research";
+import { Image } from "astro:assets";
+import portrait from "../assets/rajveer-singh-pall.jpg";
+import { identity, news, publications, STATUS_LABELS } from "../data/research";
 
 const keywords = [
   "Benchmark Evaluation",
@@ -11,15 +13,25 @@ const keywords = [
 ];
 
 const latest = news[0];
+const statusWord = { ...STATUS_LABELS, preprint: "Preprint" };
+const papers = [...publications].sort((a, b) => a.order - b.order);
 const scholar = identity.links.find((l) => l.label === "Google Scholar")!;
 ---
 
-<section class="hero container" id="top">
-  <p class="label-mono hero-eyebrow" data-hero="1">
-    Research program · Trustworthy machine learning
-  </p>
-  <h1 class="hero-headline" data-hero="2">
-    Testing whether machine learning results <em>mean what they&nbsp;claim</em>
+<section class="hero container container--wide" id="top">
+  <div class="hero-grid">
+  <div class="hero-main">
+  <h1 class="hero-title">
+    <span class="hero-id" data-hero="1">
+      <Image class="hero-portrait" src={portrait} alt="" width={64} height={64} densities={[1, 2]} loading="eager" />
+      <span class="hero-id-text">
+        <span class="hero-name">{identity.name}</span>
+        <span class="label-mono hero-role">AI researcher · Trustworthy machine learning</span>
+      </span>
+    </span>
+    <span class="hero-headline" data-hero="2">
+      Testing whether machine learning results <em>mean what they&nbsp;claim</em>
+    </span>
   </h1>
   <p class="hero-lead">
     Models are judged by numbers: benchmark accuracy, subgroup AUC, internal
@@ -27,15 +39,33 @@ const scholar = identity.links.find((l) => l.label === "Google Scholar")!;
     them, and build the audits and open infrastructure that show when they do
     not, across LLM evaluation, clinical risk, lending and network security.
   </p>
-  <ul class="hero-keywords" data-hero="4" aria-label="Research keywords">
-    {keywords.map((k) => <li class="label-mono">{k}</li>)}
-  </ul>
   <div class="hero-actions ui-sans" data-hero="5">
     <a class="btn btn--primary" href="#research">Read the research</a>
     <a class="btn" href="#publications">All {publications.length} papers</a>
     <a class="btn" href={scholar.href}>Google Scholar ↗</a>
   </div>
-  <dl class="hero-facts ui-sans" data-hero="6">
+  </div>
+  <div class="hero-side">
+    <nav class="hero-toc" data-hero="6" aria-label="The seven papers">
+      <p class="label-mono hero-toc-head">The program, in seven papers</p>
+      <ol>
+        {
+          papers.map((p, i) => (
+            <li>
+              <a href={`/research/${p.slug}/`}>
+                <span class="label-mono toc-n">{String(i + 1).padStart(2, "0")}</span>
+                <span class="toc-title">{p.shortTitle}</span>
+                <span class:list={["ui-sans toc-status", `toc-status--${p.statusKind}`]}>{statusWord[p.statusKind]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <ul class="hero-keywords" data-hero="7" aria-label="Research keywords">
+      {keywords.map((k) => <li class="label-mono">{k}</li>)}
+    </ul>
+  <dl class="hero-facts ui-sans" data-hero="8">
     <div>
       <dt class="label-mono">Now</dt>
       <dd>{identity.goal}</dd>
@@ -45,17 +75,122 @@ const scholar = identity.links.find((l) => l.label === "Google Scholar")!;
       <dd>{latest.text}</dd>
     </div>
   </dl>
+  </div>
+  </div>
 </section>
 
 <style>
   .hero {
-    padding-block: var(--space-section) var(--space-24);
+    padding-block: var(--space-16) var(--space-16);
     border-bottom: var(--rule);
   }
 
-  .hero-eyebrow { color: var(--signal); }
+  .hero-grid {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  @media (min-width: 1100px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(20rem, 5fr);
+      column-gap: clamp(3rem, 6vw, 7rem);
+    }
+  }
+
+  .hero-title {
+    font: inherit;
+    letter-spacing: normal;
+    text-wrap: initial;
+  }
+
+  .hero-id {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .hero-id :global(.hero-portrait) {
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+  }
+
+  .hero-id-text {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .hero-name {
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: var(--tracking-tight);
+    color: var(--ink);
+  }
+
+  .hero-role { color: var(--signal); }
+
+  .hero-side {
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-12);
+  }
+
+  .hero-toc { display: none; }
+
+  @media (min-width: 1100px) {
+    .hero-toc { display: block; }
+    /* two columns: hold the headline to four lines at any width */
+    .hero .hero-headline { font-size: clamp(4.25rem, 6.4vw, 5.75rem); }
+  }
+
+  .hero-toc-head {
+    color: var(--ink);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .hero-toc ol {
+    list-style: none;
+    padding: 0;
+  }
+
+  .hero-toc li { border-bottom: var(--rule); }
+
+  .hero-toc a {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    color: var(--ink);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .hero-toc a:hover { color: var(--signal); }
+
+  .toc-n { color: var(--ink-3); }
+
+  .toc-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-base);
+    line-height: 1.25;
+  }
+
+  .toc-status {
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .toc-status--published { color: var(--verified); }
+  .toc-status--submitted, .toc-status--review { color: var(--signal); }
 
   .hero-headline {
+    display: block;
     font-size: var(--text-display);
     line-height: var(--leading-display);
     letter-spacing: var(--tracking-display);
@@ -81,10 +216,7 @@ const scholar = identity.links.find((l) => l.label === "Google Scholar")!;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-6);
-    padding: var(--space-6) 0 0;
-    margin: var(--space-8) 0 0;
-    border-top: var(--rule);
-    max-width: var(--width-prose);
+    padding: 0;
   }
 
   .hero-actions {
@@ -96,12 +228,7 @@ const scholar = identity.links.find((l) => l.label === "Google Scholar")!;
 
   .hero-facts {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--space-6) var(--space-12);
-    margin: var(--space-16) 0 0;
-    padding-top: var(--space-6);
-    border-top: var(--rule);
-    max-width: var(--width-content);
+    gap: var(--space-6);
   }
 
   .hero-facts div {
@@ -150,10 +277,6 @@ const scholar = identity.links.find((l) => l.label === "Google Scholar")!;
     background: var(--signal);
     border-color: var(--signal);
     color: var(--paper);
-  }
-
-  @media (max-width: 720px) {
-    .hero-facts { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 420px) {
