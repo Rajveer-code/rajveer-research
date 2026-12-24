@@ -3,9 +3,8 @@
  * Every number and status traces to the paper’s own current source file or the
  * application dossier (see CLAUDE.md, PATHS); the source is named above each
  * paper. Status words follow a strict vocabulary and are never upgraded.
- * Statuses follow D:\grad_school_applications\TRUTH.md (2026-10-19 block),
- * VENUE_PLAN_20261028.md and the CV of 2026-11-05; the site lists only the seven
- * papers in the application shortlist folder.
+ * Statuses and the list of six papers follow the CV of 2026-12-15
+ * (masters\CV_FINAL_2026-12-15\SOURCES.md), which is newer than TRUTH.md.
  */
 
 export type Theme =
@@ -15,7 +14,6 @@ export type Theme =
   | "nlp-llm"
   | "causal"
   | "deployment"
-  | "privacy"
   | "finance"
   | "security";
 
@@ -90,7 +88,6 @@ export const THEME_LABELS: Record<Theme, string> = {
   "nlp-llm": "NLP · LLMs",
   causal: "Causal Inference",
   deployment: "Deployment Shift",
-  privacy: "Privacy · Federated",
   finance: "Financial ML",
   security: "Network Security",
 };
@@ -113,76 +110,18 @@ export const STATUS_CITATION_NOTE: Record<StatusKind, string> = {
 
 /** The discovery each paper's one-figure summary states (see HeroFigure). No entry, no figure. */
 export const DISCOVERY: Partial<Record<string, string>> = {
-  "subgroup-fairness-reversal":
-    "The fairness audit improves while the screening decision it is meant to justify gets worse for Black respondents.",
   "diabetes-external-validation":
-    "Deployment reveals a hidden, age-shaped failure that internal validation cannot see.",
+    "Most of the drop we first reported came from how two surveys code the same answers, not from the model.",
   "confidently-wrong":
     "Many cross-network detectors do not fall to chance. They pass through it and rank attacks below benign traffic.",
   "shift-alarm-safety-certificate":
     "The monitor estimates 0.999 accuracy for a detector that catches no attacks at all.",
   "scorer-partial-identification":
-    "Let the leaderboard change its verifier and 15.9% of the model pairs it orders strictly reverse.",
+    "No model changed an answer. Only the grader changed, and 17.8% of the model pairs swapped places.",
   "mortgage-disparities": "The disparity is concentrated inside institutions, and widens at their boundaries.",
 };
 
 export const publications: Publication[] = [
-  // Source: diabetes_prediction_project/federated/results_v2 (capacity_curve, xauc, clinical_translation; corrected BRFSS cohort),
-  // which supersedes the numbers in the September PDF. Limits: rebuttal/final_v2. In preparation: ML4H declined it 27 Oct 2026; CV lists it as a manuscript.
-  {
-    slug: "subgroup-fairness-reversal",
-    order: 2,
-    title:
-      "Higher AUC, Fewer Cases Flagged: Subgroup Fairness Metrics Can Reverse at the Decision Threshold in Federated Diabetes Screening",
-    shortTitle: "Higher AUC, Fewer Cases Flagged",
-    seoTitle: "Higher AUC, Fewer Cases Flagged: Federated Screening",
-    updated: "2026-11-09",
-    authors: "Rajveer Singh Pall",
-    status: "In preparation",
-    statusKind: "preparation",
-    year: "2026",
-    themes: ["fairness", "healthcare", "privacy", "deployment"],
-    oneLiner:
-      "Federated training narrows the White-Black AUC gap while a race-blind screening policy flags fewer Black respondents.",
-    plain:
-      "Fairness in clinical prediction is usually checked by comparing AUC across groups. A screening programme, though, ranks patients and flags as many as it has capacity for. On more than a million external records, federated training makes the subgroup AUC audit look better while the screening decision it is supposed to justify gets worse for Black respondents. The paper shows exactly why the two readings disagree.",
-    flow: [
-      { label: "Train five federated strategies", note: "against a composition-matched centralised control, ten seeds" },
-      { label: "Validate externally", note: "BRFSS, 1,282,897 respondents, 1,249,531 with race recorded" },
-      { label: "Audit two ways", note: "within-group AUC, and who is flagged at a fixed screening capacity" },
-      { label: "Decompose pooled AUC", note: "within-group terms versus the cross-group terms a threshold acts on" },
-    ],
-    figures: [
-      {
-        title: "White-Black gap, centralised control to FedAvg",
-        max: 0.1,
-        note: "The AUC gap shrinks while the sensitivity gap at 20% screening capacity widens: the same model, judged two ways.",
-        bars: [
-          { label: "AUC gap, centralised", value: 0.0175, display: "0.0175" },
-          { label: "AUC gap, FedAvg", value: 0.0051, display: "0.0051" },
-          { label: "Sensitivity gap, centralised", value: 0.071, display: "0.071" },
-          { label: "Sensitivity gap, FedAvg", value: 0.091, display: "0.091", accent: true },
-        ],
-      },
-    ],
-    problem:
-      "Does a subgroup AUC audit tell you what happens when a model is used at a fixed screening capacity?",
-    approach:
-      "Five federated strategies for diabetes risk prediction are compared with a composition-matched centralised control over ten seeds, with external validation on BRFSS (n = 1,282,897; 1,249,531 with race recorded). An exact decomposition of pooled AUC separates within-group ranking terms from the cross-group terms a shared threshold acts on.",
-    findings:
-      "FedAvg narrows the White-Black AUC gap from 0.0175 to 0.0051 and raises Black within-group AUC by 0.0063, yet under a race-blind top-q screening policy at 20% capacity Black sensitivity falls by 0.0222 and the White-Black sensitivity gap widens from 0.071 to 0.091, which is 437 fewer reference-positive Black respondents flagged per 100,000. The gap widens at every capacity from 1% to 50%, for all five strategies.",
-    matters:
-      "A subgroup audit reads the within-group terms while a shared threshold depends on the cross-group terms, and here the two move in opposite directions. Subgroup AUC alone can report an equity improvement while missing the allocation effect on the group it is meant to protect.",
-    results: [
-      { value: "0.0175 → 0.0051", label: "White-Black AUC gap narrows" },
-      { value: "0.071 → 0.091", label: "White-Black sensitivity gap widens at 20% capacity" },
-      { value: "437", label: "fewer Black respondents flagged per 100,000" },
-    ],
-    links: [{ label: "Code and corrected results", href: "https://github.com/Rajveer-code/Federated-Diabetes" }],
-    caveat:
-      "The AUC gains are small, and the AUC gap narrows partly because White AUC falls. The reversal appears on the external cohort and not on the internal holdout, and with batch normalisation removed from both arms the Black sensitivity loss is no longer distinguishable from zero. These numbers use the external cohort as rebuilt after three coding errors were found, so they differ from the earlier manuscript; the repository documents the correction.",
-  },
-
   // Source: arXiv 2604.19298v3 abstract (arXiv API, 2026-11-09) and IndiaFinBench/paper/arxiv tex (2026-10-27). arXiv preprint, retitled in v3.
   {
     slug: "indiafinbench",
@@ -242,7 +181,8 @@ export const publications: Publication[] = [
       "With twelve models the rank tests have little power, so the paper does not claim the rankings are negatively related. The human reference is one non-specialist evaluator on 60 items (80.0%), and paired bootstrap tests find no significant difference against any model after multiplicity correction.",
   },
 
-  // Source: application dossier §3 P9; IEEE Xplore page (date added 21 May 2026). Published.
+  // Source: IEEE Xplore page (date added 21 May 2026); corrected external AUC from CIPHER_recheck_2026-11-09/NOTE.md
+  // (0.7702) and the CV of 2026-12-15. The printed subgroup and calibration figures share the coding error, so none is shown.
   {
     slug: "diabetes-external-validation",
     order: 5,
@@ -250,7 +190,7 @@ export const publications: Publication[] = [
       "Comprehensive Evaluation of Machine Learning for Type 2 Diabetes Risk Prediction: Large-Scale External Validation and Fairness Analysis",
     shortTitle: "Diabetes External Validation",
     seoTitle: "Type 2 Diabetes ML: External Validation and Fairness",
-    updated: "2026-10-19",
+    updated: "2026-12-24",
     datePublished: "2026-05-21",
     authors: "Rajveer Singh Pall, Sameer Yadav, Siddharth Bhalerao, Sourabh Sahu, Ritu Ahluwalia, Bhaskar Awadhiya",
     status: "Published · IEEE Xplore (CIPHER-2026)",
@@ -258,26 +198,26 @@ export const publications: Publication[] = [
     year: "2026",
     themes: ["healthcare", "fairness", "deployment"],
     oneLiner:
-      "Internally validated diabetes models lose discrimination on 1.28M external records, and adults over 60 lose the most.",
+      "On 1.28M external records a diabetes risk model reaches AUC 0.770, against 0.794 internally, once a coding error in the paper is fixed.",
     plain:
-      "A disease-risk model that shines on its home dataset can still mislead in the real world. We trained a standard diabetes risk model the careful way, with strict cross-validation and tuned hyperparameters, and then did what most papers skip: tested it on 1.28 million people from a completely different national survey. Overall accuracy dropped about ten percent, and the drop was not shared equally. For people over 60 the model degrades far more than for the young, a fairness failure that the single headline number hides.",
+      "A disease-risk model that shines on its home dataset can still mislead in the real world. We trained a diabetes risk model on one national health survey and tested it on 1.28 million people from another. The published paper reports a drop of almost ten percent. I later found that the two surveys write down the same answers with different codes, and that this had made the drop look much larger than it is. With the codes matched, the model loses about three percent.",
     flow: [
       { label: "Develop carefully", note: "NHANES cohort (15,685) · nested cross-validation · Bayesian tuning" },
       { label: "Explain", note: "SHAP attribution over eight non-laboratory predictors" },
       { label: "Externally validate", note: "BRFSS, 1,285,783 records: different survey, different population" },
       { label: "Audit subgroups", note: "age, sex, BMI, with DeLong confidence intervals" },
+      { label: "Re-check the coding", note: "match each survey’s answer codes, then test again" },
       { label: "Report to standard", note: "TRIPOD-AI checklist" },
     ],
     figures: [
       {
-        title: "AUC: where the model quietly fails",
+        title: "AUC before and after the coding correction",
         max: 1,
-        note: "External validation costs about 10% overall; adults over 60 lose far more (gap 0.135, p < 0.001).",
+        note: "Same model and the same 1,285,783 records. Only the answer codes passed to the model change.",
         bars: [
           { label: "Internal (NHANES)", value: 0.794, display: "0.794" },
-          { label: "External (BRFSS)", value: 0.717, display: "0.717" },
-          { label: "External, age 18-39", value: 0.742, display: "0.742" },
-          { label: "External, age 60+", value: 0.607, display: "0.607", accent: true },
+          { label: "External, corrected", value: 0.77, display: "0.770", accent: true },
+          { label: "External, as printed", value: 0.717, display: "0.717" },
         ],
       },
     ],
@@ -286,12 +226,12 @@ export const publications: Publication[] = [
     approach:
       "XGBoost and baselines developed on NHANES (n = 15,685) under strict nested cross-validation, then externally validated on BRFSS (n = 1,285,783) with DeLong CIs, calibration analysis, SHAP interpretability, and a subgroup fairness audit. TRIPOD-AI reporting.",
     findings:
-      "External AUC drops from 0.794 (95% CI 0.788 to 0.800) to 0.717, a 9.7% relative decline. The elderly subgroup degrades far more than the young (AUC 0.607 vs 0.742, gap 0.135): aggregate accuracy hides an age-fairness failure. The Brier score is 0.123, with risk overestimated at high thresholds.",
+      "Internal AUC is 0.794 (95% CI 0.788 to 0.800). The paper prints an external AUC of 0.717. NHANES and BRFSS code sex, race, smoking and the yes-or-no answers differently, and the published pipeline passed the raw codes to the model. With the codes matched, external AUC is 0.770 on the same records.",
     matters:
-      "The foundation result of the research program: benchmark performance is not deployment performance, and the failure is structured, not random.",
+      "An external test can fail because the population differs or because the data were written down differently. The two look the same in a single AUC, so the coding has to be checked before the drop is read as a finding.",
     results: [
-      { value: "0.794 → 0.717", label: "internal → external AUC (−9.7%)" },
-      { value: "0.135", label: "age-group AUC gap (18-39 vs 60+)" },
+      { value: "0.794 → 0.770", label: "internal → external AUC, corrected" },
+      { value: "0.717", label: "external AUC as printed, before the correction" },
       { value: "1,285,783", label: "external validation records" },
     ],
     links: [
@@ -299,7 +239,7 @@ export const publications: Publication[] = [
       { label: "arXiv 2607.16253", href: "https://arxiv.org/abs/2607.16253" },
     ],
     caveat:
-      "The model uses eight non-laboratory predictors. Diabetes is defined from laboratory measures, self-report and medication in NHANES, but from self-reported diagnosis in BRFSS.",
+      "A correction has been sent to the proceedings; the IEEE and arXiv versions still show 0.717. The subgroup and calibration figures printed there come from the same miscoded data, so they are not repeated here. Diabetes is defined from laboratory measures, self-report and medication in NHANES, but from self-reported diagnosis in BRFSS.",
     citation:
       "Pall, R. S., Yadav, S., Bhalerao, S., Sahu, S., Ahluwalia, R., & Awadhiya, B. (2026). Comprehensive evaluation of machine learning for type 2 diabetes risk prediction: Large-scale external validation and fairness analysis. CIPHER-2026. IEEE. https://doi.org/10.1109/CIPHER70417.2026.11523789",
   },
@@ -432,84 +372,85 @@ export const publications: Publication[] = [
       "The paper claims no new theorem and no new monitor: the monitoring blindness and its formal statement are from Ahmed et al. (2026), and the audit is standard finite-sample statistics. Attacks are in feature space only, with no wire-level claim. The audit assumes known attacks can be replayed and certifies recall against that reference set only.",
   },
 
-  // Source: 3_P14_WhichLeaderboardOrderingsSurvive_FINAL_2026-10-28.pdf (numbers unchanged from main.tex and macros.tex). Submitted, DMLR #282, 16 Oct 2026 (TRUTH.md 2026-10-19).
+  // Source: leaderboard-orderings/manuscript/rebuild (macros.tex, abstract, README; commit 6419a97, 2026-12-19). In preparation:
+  // not posted and not under review. It replaces the October version, whose numbers no longer apply. The slug stays so old links work.
   {
     slug: "scorer-partial-identification",
     order: 1,
-    title: "Which Leaderboard Orderings Survive a Human Reader?",
+    title: "Which Leaderboard Orderings Survive a Change of Grader?",
     shortTitle: "Which Orderings Survive?",
-    seoTitle: "Which Leaderboard Orderings Survive a Human Reader?",
-    updated: "2026-10-19",
+    seoTitle: "Which Leaderboard Orderings Survive a Change of Grader?",
+    updated: "2026-12-24",
     authors: "Rajveer Singh Pall",
-    status: "Submitted · DMLR",
-    statusKind: "submitted",
+    status: "In preparation",
+    statusKind: "preparation",
     year: "2026",
     themes: ["evaluation", "nlp-llm"],
     oneLiner:
-      "A 400-item human audit certifies 174 of 351 pairwise orderings among 27 models under one stated assumption, and none without it.",
+      "Swapping the grader reverses 17.8% of untied model pairs on a public maths leaderboard, although no model’s answers changed.",
     plain:
-      "A leaderboard score comes from two things: the model, and a verifier, the program that finds the answer in a response and decides whether it is right. Leaderboards name the model but not the verifier, and verifiers disagree. This work asks which rankings still hold when a person reads the responses instead.",
+      "A leaderboard score comes from two things: the model, and a grader, the program that decides whether each answer is right. Graders disagree. This paper keeps every answer fixed, changes only the grader, and asks which rankings still hold. It then gives each ordering a tipping point: how unevenly a grader would have to treat two models before their order could flip.",
     flow: [
-      { label: "Read every response three ways", note: "three verifiers, 35,748 published responses, 27 models" },
-      { label: "Audit a sample by hand", note: "400 items read by a human" },
-      { label: "Bound each pairwise gap", note: "one stated assumption, reported as a curve" },
-      { label: "Certify orderings", note: "all 351 pairs at once, exact in finite samples" },
+      { label: "Hold every answer fixed", note: "five public boards, 397 models on MATH-Hard" },
+      { label: "Swap the grader", note: "answer extractors, a symbolic checker, a small verifier model" },
+      { label: "Find each tipping point", note: "Γ*: the ratio of grader error odds an ordering withstands, no labels needed" },
+      { label: "Calibrate on human labels", note: "certify an ordering only above the measured spread of grader error" },
     ],
     figures: [
       {
-        title: "Orderings certified, out of 351",
-        max: 351,
-        note: "Simultaneous over all 351 pairs. The reference tolerance was set after the audit’s labels existed; the curve between the two ends is the result.",
+        title: "Model pairs reversed by a change of grader, in percent",
+        max: 20,
+        note: "Share of untied pairs, same answers throughout. MATH-Hard replaces the original extractor with Math-Verify (95% CI 14.4 to 21.3).",
         bars: [
-          { label: "Exact homogeneity (ε = 0)", value: 208, display: "208" },
-          { label: "Reference tolerance (ε = 0.01)", value: 174, display: "174", accent: true },
-          { label: "Without the pooling assumption", value: 0, display: "0" },
+          { label: "MATH-Hard, Open LLM Leaderboard", value: 17.8, display: "17.8%", accent: true },
+          { label: "GSM8K, Open LLM Leaderboard", value: 3.2, display: "3.2%" },
+          { label: "IFEval, Open LLM Leaderboard", value: 2.5, display: "2.5%" },
+          { label: "GSM8K, HELM Lite", value: 0.6, display: "0.6%" },
         ],
       },
       {
-        title: "Where the three verifiers disagree",
-        max: 1000,
-        note: "1,159 of 35,748 responses.",
+        title: "MATH-Hard orderings the certificate keeps, in percent",
+        max: 100,
+        note: "The same verdicts from the xVerify grader. Only the human labels that calibrate it differ.",
         bars: [
-          { label: "A no-credit verifier found no answer to read", value: 891, display: "891", accent: true },
-          { label: "Every verifier found an answer and they still disagree", value: 268, display: "268" },
+          { label: "Calibrated on one label set", value: 38.4, display: "38.4%", accent: true },
+          { label: "Calibrated on two label sets", value: 14.7, display: "14.7%" },
         ],
       },
     ],
     problem:
-      "Scores on benchmarks graded from generated text come from a verifier, and leaderboards report the model but not the verifier. Which orderings in a published ranking survive when a human reader decides what each response says?",
+      "Leaderboards for free-text benchmarks rank models by a grader’s verdicts, and graders disagree. Which pairwise orderings survive a change of grader, and what evidence decides it?",
     approach:
-      "On the archived MATH-Hard board of the Open LLM Leaderboard, three verifiers read all 35,748 published responses of 27 models. A human audit of 400 items bounds the accuracy gap between each pair of models under one stated assumption: where all three verifiers agree, the rate at which a reader overrules them differs across models by at most ε. Orderings are certified for all 351 pairs at once, exactly in finite samples, and the result is reported as a curve over ε rather than at one value.",
+      "Stored responses from five public boards are graded again by answer extractors, a symbolic checker and a small verifier model. Each ordering gets a tipping point Γ*, the largest ratio of grader error odds between its two models that it withstands. Human labels then measure how far grader error really differs between models, and an ordering is certified only when its Γ* exceeds that spread.",
     findings:
-      "The verifiers disagree on 1,159 responses, and on 891 of them a verifier that gave no credit had found no answer it could read. The audit certifies 174 of 351 orderings at ε = 0.01, 208 at ε = 0, and none without the assumption. When the leaderboard itself changed verifier in February 2025, 15.9% of the model pairs that both scores order strictly reversed (3,366 models, each compared on its own results file before and after, so on the same responses).",
+      "Replacing the original MATH-Hard grader with Math-Verify reverses 17.8% of untied model pairs. On every board at least half of the orderings have a Γ* of 4.42 or less, and none in any top 10 exceeds 2.90. On three current leaderboards none of the 1,461 pairs with Γ* above 2 reversed under a second judge or grader, but on MATH-Hard 10.9% of such pairs did. On nine models whose answers were all labelled by people, under 11 graders, a significance test ordered 321 of 396 combinations, 29 of them against the human order; the certificate ordered 36, none against it.",
     matters:
-      "A published ranking should state the verifier that produced it and how many responses that verifier could not read.",
+      "What decides which orderings survive is how unevenly a grader’s errors fall across models, not how many errors it makes. A leaderboard should store each grader’s verdicts with the grader’s version and report how much unevenness each ordering withstands.",
     results: [
-      { value: "174 / 351", label: "orderings certified at the reference tolerance (ε = 0.01)" },
-      { value: "1,159", label: "of 35,748 responses where the three verifiers disagree" },
-      { value: "15.9%", label: "of strictly ordered model pairs reversed when the leaderboard changed verifier" },
+      { value: "17.8%", label: "of untied MATH-Hard pairs reversed by a change of grader" },
+      { value: "0 / 1,461", label: "pairs with Γ* above 2 reversed on three current leaderboards" },
+      { value: "0 / 351", label: "pairs ordered by a 400-response human audit alone" },
     ],
     links: [
       { label: "Code", href: "https://github.com/Rajveer-code/leaderboard-orderings" },
-      { label: "Results dataset", href: "https://huggingface.co/datasets/Rajveer-code/flipbudget-results" },
-      { label: "Leaderboard", href: "https://huggingface.co/spaces/Rajveer-code/flipbudget-leaderboard" },
+      { label: "Grader verdicts", href: "https://huggingface.co/datasets/Rajveer-code/grader-swap-verdicts" },
     ],
     caveat:
-      "The reference tolerance ε = 0.01 is a judgement made after the audit’s labels existed, not a registered value, so the paper reports the whole curve. The audit covers 27 of the 3,751 models on the board.",
-    absent: "The manuscript is not public yet; the code, data and results are.",
+      "A large Γ* is not a guarantee, and it finds reversals no better than the plain score gap; what it adds is a scale that can be compared with measured grader error. The certified shares assume that the spread of grader error seen on other models carries over, and the two label sets disagree about that spread. Several analyses were added after related results were known, and the paper marks them.",
+    absent: "The manuscript has not been posted yet; the code and the grader verdicts are public.",
   },
 
-  // Source: application dossier §3 P2. Under review (Journal of Housing Economics, TRUTH.md 2026-10-19); public SSRN version.
+  // Source: application dossier §3 P2. Status as on the CV of 2026-12-15, which names the SSRN working paper and no journal.
   {
     slug: "mortgage-disparities",
     order: 7,
     title: "Persistent Racial Disparities in U.S. Mortgage Approval: Evidence from 42 Million Applications, 2020-2024",
     shortTitle: "Mortgage Disparities",
     seoTitle: "Racial Disparities in U.S. Mortgage Approval, 2020-2024",
-    updated: "2026-10-19",
+    updated: "2026-12-24",
     authors: "Rajveer Singh Pall",
-    status: "Under review · Journal of Housing Economics",
-    statusKind: "review",
+    status: "SSRN working paper 6334459",
+    statusKind: "preprint",
     year: "2026",
     themes: ["fairness", "causal"],
     oneLiner:
@@ -549,7 +490,7 @@ export const publications: Publication[] = [
       { value: "≈126,000", label: "fewer annual approvals at scale" },
     ],
     links: [
-      { label: "SSRN preprint", href: "https://ssrn.com/abstract=6334459" },
+      { label: "SSRN 6334459", href: "https://ssrn.com/abstract=6334459" },
       { label: "Replication code", href: "https://github.com/Rajveer-code/hmda-racial-disparities" },
     ],
     caveat:
@@ -563,7 +504,7 @@ export const timeline = [
     question: "Does a model that passes internal validation survive a new population?",
     title: "Clinical ML meets external validation",
     theme: "Healthcare AI",
-    text: "Diabetes risk models built on NHANES are tested on 1.28M BRFSS records. External AUC falls 9.7%, and adults over 60 lose the most. First evidence that the benchmark hides the failure; published in IEEE Xplore in May 2026.",
+    text: "A diabetes risk model built on NHANES is tested on 1.28M BRFSS records; published in IEEE Xplore in May 2026. A later re-check found that the surveys code answers differently: the corrected external AUC is 0.770, not the printed 0.717.",
     slug: "diabetes-external-validation",
   },
   {
@@ -591,22 +532,6 @@ export const timeline = [
     slug: "confidently-wrong",
   },
   {
-    period: "Sep 2026",
-    question: "Can a fairness metric improve while the decision it justifies gets worse?",
-    title: "Higher AUC, fewer cases flagged",
-    theme: "Fairness",
-    text: "Federated screening narrows the White-Black AUC gap from 0.0175 to 0.0051 while the sensitivity gap at 20% capacity widens from 0.071 to 0.091. An exact decomposition shows why the two readings disagree.",
-    slug: "subgroup-fairness-reversal",
-  },
-  {
-    period: "Oct 2026",
-    question: "Which leaderboard orderings survive when a person reads the responses?",
-    title: "Which orderings survive a human reader?",
-    theme: "Benchmark Evaluation",
-    text: "On the archived MATH-Hard board, a 400-item human audit certifies 174 of 351 pairwise orderings among 27 models under one stated assumption, and none without it.",
-    slug: "scorer-partial-identification",
-  },
-  {
     period: "Oct 2026",
     question: "Can a label-free monitor vouch for a detector on a new network?",
     title: "A shift alarm is not a certificate",
@@ -615,11 +540,19 @@ export const timeline = [
     slug: "shift-alarm-safety-certificate",
   },
   {
+    period: "Dec 2026",
+    question: "Which leaderboard orderings survive when only the grader changes?",
+    title: "Which orderings survive?",
+    theme: "Benchmark Evaluation",
+    text: "On MATH-Hard, a change of grader reverses 17.8% of untied model pairs. Each ordering gets a tipping point: how uneven grader error must be before the order could flip.",
+    slug: "scorer-partial-identification",
+  },
+  {
     period: "Next",
     question: "Can evaluation report its own uncertainty by default?",
     title: "Evaluation as infrastructure",
     theme: "Future",
-    text: "Verifier reporting, audit budgets and threshold-aware fairness checks that ship with the number, so a reported result carries the range the evidence supports.",
+    text: "Grader versions, tipping points and audit budgets that ship with the number, so a reported result carries the range the evidence supports.",
     slug: null,
   },
 ];
@@ -634,13 +567,12 @@ export const openScience: {
 }[] = [
   {
     name: "leaderboard-orderings",
-    kind: "Code · Results · Leaderboard",
+    kind: "Code · Verdicts · Command-line tool",
     wide: true,
-    text: "Code, human-audit data and results for certifying which orderings on the MATH-Hard board of the Open LLM Leaderboard survive a human reader.",
+    text: "Code, human-audit data and grader verdicts for testing which leaderboard orderings survive a change of grader, with a command that gives every pair on your own board its tipping point.",
     links: [
       { label: "GitHub", href: "https://github.com/Rajveer-code/leaderboard-orderings" },
-      { label: "Results", href: "https://huggingface.co/datasets/Rajveer-code/flipbudget-results" },
-      { label: "Leaderboard", href: "https://huggingface.co/spaces/Rajveer-code/flipbudget-leaderboard" },
+      { label: "Verdicts", href: "https://huggingface.co/datasets/Rajveer-code/grader-swap-verdicts" },
     ],
   },
   {
@@ -681,12 +613,6 @@ export const openScience: {
     ],
   },
   {
-    name: "Federated-Diabetes",
-    kind: "Code · Corrected results",
-    text: "Ten-seed federated screening pipeline, with the defects found in an earlier version documented alongside the fixes.",
-    links: [{ label: "GitHub", href: "https://github.com/Rajveer-code/Federated-Diabetes" }],
-  },
-  {
     name: "aria-audit",
     kind: "Runtime audit",
     text: "Five-axis runtime audit for locally deployed LLMs: calibration, faithfulness, consistency, equity, attribution, wrapping any model on consumer hardware.",
@@ -701,12 +627,12 @@ export const openScience: {
 ];
 
 export const impact = [
-  { value: "7", label: "papers: 1 published, 2 submitted or under review, 1 preprint, 3 in preparation" },
-  { value: "351", label: "leaderboard orderings tested against a human audit" },
+  { value: "6", label: "papers: 1 published, 2 preprints, 3 in preparation" },
+  { value: "397", label: "models graded again on one public leaderboard" },
   { value: "42M", label: "mortgage applications analysed" },
   { value: "1.28M", label: "records in external clinical validation" },
   { value: "406", label: "expert-annotated benchmark questions" },
-  { value: "3", label: "public datasets on Hugging Face" },
+  { value: "240", label: "cross-network tests of intrusion detectors" },
 ];
 
 export const identity = {
@@ -735,6 +661,16 @@ export const service = [
 // Dated, verifiable events only. Month precision where the exact day is not on record.
 export const news: { date: string; text: string; href?: string }[] = [
   {
+    date: "Dec 2026",
+    text: "Rebuilt the leaderboard paper as “Which Leaderboard Orderings Survive a Change of Grader?” and released the grader verdicts.",
+    href: "https://huggingface.co/datasets/Rajveer-code/grader-swap-verdicts",
+  },
+  {
+    date: "Dec 2026",
+    text: "Corrected the diabetes paper: external AUC is 0.770, not the printed 0.717. A correction has been sent to the proceedings.",
+    href: "/research/diabetes-external-validation/",
+  },
+  {
     date: "Oct 2026",
     text: "Posted a substantially revised IndiaFinBench on arXiv, retitled “Scoring-Rule Sensitivity in LLM Evaluation.”",
     href: "https://arxiv.org/abs/2604.19298",
@@ -743,10 +679,6 @@ export const news: { date: string; text: string; href?: string }[] = [
     date: "Oct 2026",
     text: "Released the manuscript and code for “A Shift Alarm Is Not a Safety Certificate.”",
     href: "https://github.com/Rajveer-code/ddos-xdomain-paper/tree/main/research-opportunities/p1",
-  },
-  {
-    date: "Oct 2026",
-    text: "Submitted “Which Leaderboard Orderings Survive a Human Reader?” to DMLR.",
   },
   {
     date: "Sep 2026",
@@ -777,7 +709,7 @@ export const flagship = publications.find((p) => p.slug === "scorer-partial-iden
 
 /** Papers that ask the flagship's question in other settings, in reading order. */
 export const flagshipStrand = [
-  "subgroup-fairness-reversal",
   "confidently-wrong",
+  "diabetes-external-validation",
   "indiafinbench",
 ].map((slug) => publications.find((p) => p.slug === slug)!);

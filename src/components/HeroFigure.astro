@@ -25,67 +25,29 @@ const ax = (auc: number) => 40 + auc * 640;
   caption && (
     <figure class="hf">
       <div class="hf-frame" tabindex="0" role="group" aria-label="Discovery figure">
-        {/* ============ SUBGROUP FAIRNESS REVERSAL: the audit improves, the decision worsens ============ */}
-        {slug === "subgroup-fairness-reversal" && (
-          <svg class="hf-svg" viewBox="0 0 720 380" role="img" aria-label="The White-Black AUC gap narrows from 0.0175 to 0.0051 under FedAvg, while the sensitivity gap at 20% screening capacity widens from 0.071 to 0.091.">
-            <text x="24" y="34" class="eyebrow">THE AUDIT · WHITE-BLACK AUC GAP</text>
-            <text x="24" y="72" class="mini">Centralised control</text>
-            <rect x="24" y="80" width={0.0175 / 0.02 * 260} height="22" rx="2" class="fill-hairS" />
-            <text x={24 + 0.0175 / 0.02 * 260 + 10} y="96" class="mono mini">0.0175</text>
-            <text x="24" y="132" class="mini">FedAvg</text>
-            <rect x="24" y="140" width={0.0051 / 0.02 * 260} height="22" rx="2" class="fill-verified" />
-            <text x={24 + 0.0051 / 0.02 * 260 + 10} y="156" class="mono mini">0.0051</text>
-            <text x="24" y="196" class="mini fill-verified-t">Gap narrows: the audit looks fairer</text>
-
-            <line x1="360" y1="20" x2="360" y2="206" class="stroke-hair" stroke-dasharray="3 4" />
-
-            <text x="384" y="34" class="eyebrow">THE DECISION · SENSITIVITY GAP</text>
-            <text x="384" y="50" class="tiny muted">race-blind screening at 20% capacity</text>
-            <text x="384" y="72" class="mini">Centralised control</text>
-            <rect x="384" y="80" width={0.071 / 0.1 * 300} height="22" rx="2" class="fill-hairS" />
-            <text x={384 + 0.071 / 0.1 * 300 + 10} y="96" class="mono mini">0.071</text>
-            <text x="384" y="132" class="mini">FedAvg</text>
-            <rect x="384" y="140" width={0.091 / 0.1 * 300} height="22" rx="2" class="fill-bad" />
-            <text x={384 + 0.091 / 0.1 * 300 - 8} y="156" class="mono mini fill-paper-t" text-anchor="end">0.091</text>
-            <text x="384" y="196" class="mini fill-bad-t">Gap widens: fewer Black respondents flagged</text>
-
-            <rect x="24" y="236" width="672" height="120" rx="8" class="fill-recessed" />
-            <text x="48" y="304" class="big-num fill-bad-t">437</text>
-            <text x="126" y="288" class="lbl">fewer reference-positive Black respondents flagged per 100,000</text>
-            <text x="126" y="310" class="small">under FedAvg at 20% capacity, against the composition-matched centralised control</text>
-            <text x="48" y="340" class="small">The gap widens at every screening capacity from 1% to 50%, for all five federated strategies.</text>
-          </svg>
-        )}
-
-        {/* ============ DIABETES: external validation as an X-ray ============ */}
+        {/* ============ DIABETES: what the printed drop was made of ============ */}
         {slug === "diabetes-external-validation" && (
-          <svg class="hf-svg" viewBox="0 0 720 380" role="img" aria-label="Internal AUC 0.794 falls to 0.717 on external validation; adults over 60 reach only 0.607.">
-            <text x="24" y="34" class="eyebrow">THE MODEL LOOKS HEALTHY</text>
-            <rect x="24" y="60" width="150" height="70" rx="8" class="fill-raised stroke-ink" />
-            <text x="99" y="90" class="lbl" text-anchor="middle">Diabetes model</text>
-            <text x="99" y="112" class="mono small muted" text-anchor="middle">XGBoost</text>
-            <path d="M174 95 H232" class="arrow" marker-end="url(#hf-ar)" />
-            <rect x="236" y="60" width="150" height="70" rx="8" class="fill-vwash stroke-verified" />
-            <text x="311" y="88" class="lbl fill-verified-t" text-anchor="middle">Internal ✓</text>
-            <text x="311" y="112" class="mono lbl fill-verified-t" text-anchor="middle">AUC 0.794</text>
-            <text x="24" y="188" class="eyebrow fill-signal-t">UNTIL EXTERNAL VALIDATION LOOKS CLOSER</text>
-            <circle cx="120" cy="270" r="48" class="fill-none stroke-signal" stroke-width="2.5" />
-            <line x1="154" y1="304" x2="177" y2="327" class="stroke-signal" stroke-width="4" stroke-linecap="round" />
-            <text x="120" y="266" class="mono tiny" text-anchor="middle">1,285,783</text>
-            <text x="120" y="282" class="mini muted" text-anchor="middle">BRFSS</text>
-            <path d="M186 270 H228" class="arrow" marker-end="url(#hf-ar)" />
+          <svg class="hf-svg" viewBox="0 0 720 380" role="img" aria-label="Internal AUC is 0.794. External AUC was printed as 0.717 and is 0.770 once the two surveys’ answer codes are matched, so 0.053 of the 0.077 drop was coding and 0.024 remains.">
+            <text x="24" y="34" class="eyebrow">ONE MODEL, 1,285,783 EXTERNAL RECORDS, TWO READINGS</text>
             {[
-              { y: 232, label: "Adults 60 and over", val: "AUC 0.607 · gap 0.135", w: 250, cls: "bad" },
-              { y: 268, label: "Overall", val: "0.717 · −9.7%", w: 165, cls: "warn" },
-              { y: 304, label: "Obese", val: "0.698 · gap 0.037", w: 95, cls: "mild" },
-              { y: 340, label: "Calibration", val: "Brier 0.123 · overestimates risk", w: 130, cls: "info" },
+              { y: 82, label: "Internal validation (NHANES)", v: 0.794, val: "0.794", cls: "fill-hairS" },
+              { y: 142, label: "External (BRFSS), as printed", v: 0.717, val: "0.717", cls: "fill-hairS" },
+              { y: 202, label: "External (BRFSS), answer codes matched", v: 0.77, val: "0.770", cls: "fill-verified" },
             ].map((r) => (
               <g>
-                <text x="242" y={r.y - 4} class="mini">{r.label}</text>
-                <rect x="242" y={r.y} width={r.w} height="10" rx="3" class={`sev sev-${r.cls}`} />
-                <text x={242 + r.w + 8} y={r.y + 9} class="mono tiny muted">{r.val}</text>
+                <text x="24" y={r.y - 10} class="lbl">{r.label}</text>
+                <rect x="24" y={r.y} width="600" height="24" rx="2" class="fill-recessed" />
+                <rect x="24" y={r.y} width={r.v * 600} height="24" rx="2" class={r.cls} />
+                <text x="636" y={r.y + 18} class="mono lbl">{r.val}</text>
               </g>
             ))}
+            <text x="24" y="246" class="tiny muted">AUC, on a scale from 0 to 1.</text>
+            <text x="24" y="280" class="eyebrow">THE PRINTED DROP OF 0.077, SPLIT</text>
+            <rect x="24" y="292" width={(0.053 / 0.077) * 672} height="34" rx="2" class="fill-bad" />
+            <rect x={24 + (0.053 / 0.077) * 672} y="292" width={(0.024 / 0.077) * 672} height="34" rx="2" class="fill-verified" />
+            <text x="40" y="314" class="lbl fill-paper-t">0.053 from mismatched answer codes</text>
+            <text x={40 + (0.053 / 0.077) * 672} y="314" class="lbl fill-paper-t">0.024 remains</text>
+            <text x="24" y="352" class="small muted">The surveys code sex, race, smoking and yes-or-no answers differently.</text>
           </svg>
         )}
 
@@ -156,26 +118,31 @@ const ax = (auc: number) => 40 + auc * 640;
           </svg>
         )}
 
-        {/* ============ WHICH ORDERINGS SURVIVE: orderings certified by the human audit ============ */}
+        {/* ============ WHICH ORDERINGS SURVIVE: the same answers under a new grader ============ */}
         {slug === "scorer-partial-identification" && (
-          <svg class="hf-svg" viewBox="0 0 720 370" role="img" aria-label="A human audit certifies 208 of 351 pairwise orderings at exact homogeneity, 174 at the reference tolerance and none without the pooling assumption; 15.9 percent of strictly ordered model pairs reversed when the leaderboard changed verifier.">
-            <text x="24" y="34" class="eyebrow">ORDERINGS CERTIFIED BY A HUMAN AUDIT, OUT OF 351 PAIRS</text>
-            <text x="24" y="72" class="lbl">Exact homogeneity (ε = 0)</text>
-            <rect x="24" y="82" width="600" height="24" rx="2" class="fill-recessed" />
-            <rect x="24" y="82" width={355.6} height="24" rx="2" class="fill-hairS" />
-            <text x="636" y="100" class="mono lbl">208</text>
-            <text x="24" y="132" class="lbl">Reference tolerance (ε = 0.01)</text>
-            <rect x="24" y="142" width="600" height="24" rx="2" class="fill-recessed" />
-            <rect x="24" y="142" width={297.4} height="24" rx="2" class="fill-signal" />
-            <text x="636" y="160" class="mono lbl">174</text>
-            <text x="24" y="192" class="lbl">Without the pooling assumption</text>
-            <rect x="24" y="202" width="600" height="24" rx="2" class="fill-recessed" />
-            <line x1="24" y1="200" x2="24" y2="228" class="stroke-ink" stroke-width="2" />
-            <text x="636" y="220" class="mono lbl">0</text>
-            <text x="24" y="262" class="tiny muted">The curve between the ends is the result. ε = 0.01 is a reference tolerance set after the audit’s labels existed.</text>
-            <text x="24" y="296" class="eyebrow">WHEN THE LEADERBOARD CHANGED ITS VERIFIER</text>
-            <rect x="24" y="306" width="672" height="40" rx="6" class="fill-recessed" />
-            <text x="40" y="331" class="small">15.9% of the model pairs that both scores order strictly reversed (3,366 models, same responses).</text>
+          <svg class="hf-svg" viewBox="0 0 720 370" role="img" aria-label="With the answers fixed, changing the grader reverses 17.8 percent of untied model pairs on MATH-Hard, 3.2 percent on GSM8K, 2.5 percent on IFEval and 0.6 percent on HELM GSM8K. On nine models labelled by people, a significance test ordered 321 combinations with 29 wrong; the certificate ordered 36 with none wrong.">
+            <text x="24" y="34" class="eyebrow">SAME ANSWERS, NEW GRADER: MODEL PAIRS THAT SWAP ORDER</text>
+            {[
+              { y: 66, label: "MATH-Hard", v: 17.8, val: "17.8%", cls: "fill-signal" },
+              { y: 104, label: "GSM8K", v: 3.2, val: "3.2%", cls: "fill-hairS" },
+              { y: 142, label: "IFEval", v: 2.5, val: "2.5%", cls: "fill-hairS" },
+              { y: 180, label: "GSM8K (HELM)", v: 0.6, val: "0.6%", cls: "fill-hairS" },
+            ].map((r) => (
+              <g>
+                <text x="24" y={r.y + 17} class="lbl">{r.label}</text>
+                <rect x="150" y={r.y} width="470" height="24" rx="2" class="fill-recessed" />
+                <rect x="150" y={r.y} width={(r.v / 20) * 470} height="24" rx="2" class={r.cls} />
+                <text x="632" y={r.y + 17} class="mono lbl">{r.val}</text>
+              </g>
+            ))}
+            <text x="24" y="228" class="tiny muted">Share of untied pairs. The track is 20% wide.</text>
+            <text x="24" y="264" class="eyebrow">CHECKED AGAINST PEOPLE: 9 MODELS, 11 GRADERS, 396 COMBINATIONS</text>
+            <rect x="24" y="276" width="328" height="70" rx="6" class="fill-recessed" />
+            <text x="40" y="304" class="lbl">Significance test orders 321</text>
+            <text x="40" y="328" class="small fill-bad-t">29 against the human order</text>
+            <rect x="368" y="276" width="328" height="70" rx="6" class="fill-recessed" />
+            <text x="384" y="304" class="lbl">The certificate orders 36</text>
+            <text x="384" y="328" class="small fill-verified-t">none against the human order</text>
           </svg>
         )}
 
@@ -308,10 +275,6 @@ const ax = (auc: number) => 40 + auc * 640;
   .hf :global(.cell-on) { fill: var(--signal); }
   .hf :global(.cell-bad) { fill: var(--alert); }
 
-  .hf :global(.sev-bad) { fill: var(--alert); }
-  .hf :global(.sev-warn) { fill: var(--signal); }
-  .hf :global(.sev-mild) { fill: var(--ink-3); }
-  .hf :global(.sev-info) { fill: var(--hairline-strong); }
 
   .hf :global(.dist-fill) { fill: var(--signal-wash); }
   .hf :global(.dist-pen) { fill: color-mix(in srgb, var(--signal) 26%, transparent); }

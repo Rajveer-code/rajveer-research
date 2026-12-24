@@ -8,20 +8,20 @@ const bySlug = (slug: string) => publications.find((p) => p.slug === slug)!;
 const highlights = [
   {
     tag: "Benchmark evaluation",
-    claim: "A human audit certifies <em>fewer than half</em> the orderings on a published LLM leaderboard, and none without its one stated assumption.",
-    stat: "174 of 351 orderings certified",
+    claim: "Change only the grader, and models on a public LLM leaderboard <em>swap places</em> although no answer changed.",
+    stat: "17.8% of model pairs reversed",
     paper: bySlug("scorer-partial-identification"),
   },
   {
-    tag: "Fairness",
-    claim: "A subgroup AUC gap <em>narrows</em> while the screening decision flags fewer Black respondents.",
-    stat: "437 fewer flagged per 100,000",
-    paper: bySlug("subgroup-fairness-reversal"),
+    tag: "Network security",
+    claim: "Attack detectors moved to a new network often rank attacks <em>below</em> normal traffic, which no new threshold can repair.",
+    stat: "108 of 240 tests below chance",
+    paper: bySlug("confidently-wrong"),
   },
   {
     tag: "Clinical AI",
-    claim: "External validation on over 1.28 million records exposes an <em>age-shaped</em> failure that internal validation hides.",
-    stat: "AUC 0.794 → 0.717, and 0.607 over 60",
+    claim: "On 1.28 million external records, most of the drop we first reported came from <em>mismatched survey codes</em>, not the model.",
+    stat: "AUC 0.794 → 0.770, corrected from 0.717",
     paper: bySlug("diabetes-external-validation"),
   },
 ];

@@ -19,7 +19,12 @@
     },
     {
       "source": "/research/federated-diabetes/",
-      "destination": "/research/subgroup-fairness-reversal/",
+      "destination": "/research/",
+      "permanent": true
+    },
+    {
+      "source": "/research/subgroup-fairness-reversal/",
+      "destination": "/research/",
       "permanent": true
     },
     {

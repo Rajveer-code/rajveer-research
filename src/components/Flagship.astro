@@ -11,7 +11,7 @@ const stages = flagship.flow;
       Flagship research · {flagship.status}
     </p>
     <h2 class="flagship-title" data-reveal>
-      Which leaderboard orderings <em>survive</em> a human reader?
+      Which leaderboard orderings <em>survive</em> a change of grader?
     </h2>
     <p class="flagship-thesis" data-reveal>
       {flagship.oneLiner}
@@ -21,7 +21,7 @@ const stages = flagship.flow;
       <HeroFigure slug={flagship.slug} caption={DISCOVERY[flagship.slug] ?? ""} />
     </div>
 
-    <figure class="pipeline" data-reveal aria-label="How the orderings are certified">
+    <figure class="pipeline" data-reveal aria-label="How the orderings are tested">
       <ol class="pipeline-track">
         {
           stages.map((s, i) => (
@@ -40,7 +40,7 @@ const stages = flagship.flow;
         }
       </ol>
       <figcaption class="label-mono pipeline-caption">
-        27 published models · 351 pairwise orderings · one 400-item human audit
+        five public boards · the same answers under different graders
       </figcaption>
     </figure>
 

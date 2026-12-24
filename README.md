@@ -1,17 +1,17 @@
 # Rajveer Singh Pall · AI Research
 
 The research homepage of an AI researcher asking one question across machine
-learning evaluation: **do reported results mean what they claim?** Seven papers (one
-published, two submitted or under review, one preprint, three in preparation) are
-framed as one program, with the leaderboard-orderings audit as the flagship result.
+learning evaluation: **do reported results mean what they claim?** Six papers (one
+published, two preprints, three in preparation) are framed as one program, with the
+leaderboard-orderings paper as the flagship result.
 
 Live: https://rajveer-research.vercel.app
 
 ## Homepage
 
-Hero (name and portrait, the seven papers as a table of contents, current status and latest news) → three findings → research vision →
-**flagship: which MATH-Hard leaderboard orderings survive a human reader**, with
-its discovery figure and method flow → research trajectory → research map (nine themes; a readable list on
+Hero (name and portrait, the six papers as a table of contents, current status and latest news) → three findings → research vision →
+**flagship: which leaderboard orderings survive a change of grader**, with
+its discovery figure and method flow → research trajectory → research map (eight themes; a readable list on
 phones) → publications with a status filter → research infrastructure → output
 counters → open questions → news → about and contact.
 
@@ -38,9 +38,8 @@ section appears only when the paper has content for it:
   file in a comment, and every number traces to that source or the application
   dossier.
 - Status vocabulary is strict and never upgraded: Published, Submitted, Under
-  review, Preprint, In preparation. Statuses follow the application record
-  (`TRUTH.md` and later dated records), and only the seven papers on the application
-  shortlist are shown. Private or anonymised repositories are not linked.
+  review, Preprint, In preparation. Statuses follow the CV of 15 December 2026, and
+  only the six papers on that CV are shown. Private or anonymised repositories are not linked.
 - Scholar citation tags are emitted only for published work and public preprints.
 
 ## Search and sharing

@@ -8,7 +8,7 @@ export const GET: APIRoute = () => {
   const lines = [
     `# ${identity.name}`,
     "",
-    `> AI researcher studying whether machine learning results mean what they claim: which leaderboard orderings survive a human reader in LLM evaluation, fairness at the decision threshold, clinical external validation, cross-network intrusion detection and lending. ${identity.goal}.`,
+    `> AI researcher studying whether machine learning results mean what they claim: which leaderboard orderings survive a change of grader in LLM evaluation, fairness at the decision threshold, clinical external validation, cross-network intrusion detection and lending. ${identity.goal}.`,
     "",
     `${identity.degree}, ${identity.institution} (${identity.expected.toLowerCase()}). Every status on this site is stated exactly and never upgraded.`,
     "",

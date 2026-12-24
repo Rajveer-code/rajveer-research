@@ -11,7 +11,7 @@ interface Node {
 const CX = 450;
 const CY = 260;
 
-// Nine themes on an ellipse (rx 342, ry 204) around the question, clockwise
+// Eight themes on an ellipse (rx 342, ry 204) around the question, clockwise
 // from the top, neighbours chosen so shared papers sit next to each other.
 const ring: Theme[] = [
   "evaluation",
@@ -20,7 +20,6 @@ const ring: Theme[] = [
   "security",
   "deployment",
   "healthcare",
-  "privacy",
   "fairness",
   "causal",
 ];
@@ -40,10 +39,9 @@ const countFor = (theme: Theme) =>
 
 const cross: [number, number][] = [
   [0, 2], // evaluation and finance: IndiaFinBench
-  [6, 4], // privacy and deployment: federated screening
-  [5, 7], // healthcare and fairness: external validation, screening
-  [7, 0], // fairness and evaluation: what a metric identifies
-  [8, 2], // causal inference and finance: lending
+  [5, 6], // healthcare and fairness: external validation
+  [6, 0], // fairness and evaluation: what a metric identifies
+  [7, 2], // causal inference and finance: lending
 ];
 
 // Papers per theme — drives the interactive detail panel.
@@ -80,7 +78,7 @@ const papersByTheme = Object.fromEntries(
           Network map: one research question at the center, whether reported
           results mean what they claim, connected to benchmark evaluation, NLP
           and LLMs, financial ML, network security, deployment shift, healthcare
-          AI, privacy and federated learning, fairness, and causal inference.
+          AI, fairness, and causal inference.
         </desc>
 
         {/* edges: center → nodes */}
